@@ -8,8 +8,8 @@
   <!-- Primary SEO Meta Tags -->
   <title>岳朝泉 Chao-Cyuan Yue (Brady) | 產品專案管理 (PPM) · 岳讀AI · 科技社群 · 台英語AI學伴</title>
   <meta name="title" content="岳朝泉 Chao-Cyuan Yue (Brady) | 產品專案管理 (PPM) · 岳讀AI · 科技社群 · 台英語AI學伴">
-  <meta name="description" content="岳朝泉 (Brady, Chao-Cyuan Yue, ChaoCyuanYue) 個人官方網站。現職鴻璟科技 (Lionic Corporation) 產品專案管理 PPM 部門，國立臺南大學資工碩士 (OASE Lab & NCI-R Lab)，與 AI 協力打造「岳讀AI (YueReadsAI)」互動科普網頁，並具備華為、榮耀、三星 20 萬人科技社群營運與台英語AI學伴學術論文參與撰寫實務。">
-  <meta name="keywords" content="岳朝泉, Chao-Cyuan Yue, ChaoCyuanYue, Brady, Brady Yue, 岳讀AI, YueReadsAI, 鴻璟科技, Lionic, Lionic Corporation, 產品專案管理, PPM, 台英語AI學伴, 國立臺南大學, OASE Lab, NCI-R Lab, 李健興, 華為社群, 榮耀社群, 三星社群, 科技社群經營, 人機互動, 知識圖譜, 3C評測">
+  <meta name="description" content="岳朝泉 (Brady, Chao-Cyuan Yue, ChaoCyuanYue) 個人官方網站。現職鴻璟科技 (Lionic Corporation) 產品專案管理 PPM 部門，國立臺南大學資工碩士，與 AI 協力打造「岳讀AI (YueReadsAI)」互動科普網頁，並具備華為、榮耀、三星 20 萬人科技社群營運與台英語AI學伴學術論文參與撰寫實務。">
+  <meta name="keywords" content="岳朝泉, Chao-Cyuan Yue, ChaoCyuanYue, Brady, Brady Yue, 岳讀AI, YueReadsAI, 鴻璟科技, Lionic, Lionic Corporation, 產品專案管理, PPM, 台英語AI學伴, 國立臺南大學, 李健興, 華為社群, 榮耀社群, 三星社群, 科技社群經營, 人機互動, 知識圖譜, 3C評測">
   <meta name="author" content="岳朝泉 Chao-Cyuan Yue (Brady)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://chaocyuanyue.github.io/">
@@ -48,7 +48,7 @@
           "Brady"
         ],
         "jobTitle": "產品專案管理 (Product Project Management, PPM)",
-        "description": "現職於鴻璟科技 (Lionic Corporation) 產品專案管理 (PPM) 部門，與 AI 協力開發「岳讀AI (YueReadsAI)」互動科普網頁，具備華為、榮耀、三星等品牌逾 20 萬人科技社群經營經驗，並參與國立臺南大學李健興教授研究團隊之「台英語AI學伴」學術論文撰寫（2篇期刊與5篇國際會議論文）。",
+        "description": "現職於鴻璟科技 (Lionic Corporation) 產品專案管理 (PPM) 部門，與 AI 協力開發「岳讀AI (YueReadsAI)」互動科普網頁，具備華為、榮耀、三星等品牌逾 20 萬人科技社群經營經驗，並於國立臺南大學資工碩士期間參與「台英語AI學伴」學術論文撰寫（2篇期刊與5篇國際會議論文）。",
         "worksFor": {
           "@type": "Organization",
           "name": "鴻璟科技 (Lionic Corporation)"
@@ -117,10 +117,69 @@
     /* Zero-dependency bilingual visibility rules (keeps both languages SEO-indexable) */
     html[data-lang="zh"] .lang-en { display: none !important; }
     html[data-lang="en"] .lang-zh { display: none !important; }
+    .filter-hidden { display: none !important; }
+
+    /* Subtle optical glass sheen on hover-capable fine pointers */
+    .glass-interactive {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .glass-interactive::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 320ms ease;
+        background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(196, 232, 255, 0.09), transparent 65%);
+        z-index: 2;
+      }
+      .glass-interactive:hover::before { opacity: 1; }
+    }
+
+    .portrait-tilt {
+      transform-style: preserve-3d;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Progressive-enhancement editorial scroll reveal (visible by default if JS off or reduced-motion) */
+    @media (prefers-reduced-motion: no-preference) {
+      html.motion-enhanced [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+      html.motion-enhanced [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        will-change: auto;
+      }
+      html.motion-enhanced [data-reveal-delay="1"] { transition-delay: 70ms; }
+      html.motion-enhanced [data-reveal-delay="2"] { transition-delay: 140ms; }
+      html.motion-enhanced [data-reveal-delay="3"] { transition-delay: 210ms; }
+    }
+
+    .nav-link-active {
+      color: #ffffff !important;
+      border-bottom-color: #7dd3fc !important;
+      font-weight: 600;
+    }
+    .filter-tab-active {
+      background-color: #bae6fd !important;
+      color: #020617 !important;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body class="text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white">
-  <!-- Fixed WebGL 3-Octave FBM Fluid + 12-Flute Reeded Glass Backdrop (Fallback: #070b14) -->
+  <!-- Fixed WebGL 3-Octave FBM Fluid + Organic Liquid Glass Caustic Backdrop (Fallback: #070b14) -->
   <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" style="background-color: #070b14;">
     <canvas id="fluted-glass-bg" class="block w-full h-full"></canvas>
   </div>
@@ -138,19 +197,19 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-slate-300/90">
-          <a href="#projects" class="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#projects" data-nav="projects" class="py-1 border-b border-transparent hover:text-white hover:border-sky-400/70 transition-colors whitespace-nowrap">
             <span class="lang-zh">專案與著作</span>
             <span class="lang-en">Projects &amp; Papers</span>
           </a>
-          <a href="#experience" class="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#experience" data-nav="experience" class="py-1 border-b border-transparent hover:text-white hover:border-sky-400/70 transition-colors whitespace-nowrap">
             <span class="lang-zh">經歷與歷程</span>
             <span class="lang-en">Experience</span>
           </a>
-          <a href="#skills" class="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#skills" data-nav="skills" class="py-1 border-b border-transparent hover:text-white hover:border-sky-400/70 transition-colors whitespace-nowrap">
             <span class="lang-zh">專業技能</span>
             <span class="lang-en">Skills</span>
           </a>
-          <a href="#contact" class="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#contact" data-nav="contact" class="py-1 border-b border-transparent hover:text-white hover:border-sky-400/70 transition-colors whitespace-nowrap">
             <span class="lang-zh">聯絡我</span>
             <span class="lang-en">Contact</span>
           </a>
@@ -210,44 +269,63 @@
           </a>
         </div>
       </div>
+      <!-- Hairline Reading Progress Bar -->
+      <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[1.5px] pointer-events-none overflow-hidden">
+        <div id="reading-progress" class="h-full w-full bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-300 origin-left" style="transform: scaleX(0);"></div>
+      </div>
     </header>
 
     <!-- Main Content -->
     <main class="max-w-6xl mx-auto px-6 flex-1 w-full">
       <!-- Hero Section -->
-      <section id="top" class="pt-10 pb-16 md:pt-14 md:pb-20">
-        <div class="glass-surface relative p-6 sm:p-8 lg:p-10 rounded-3xl mb-8 overflow-hidden">
+      <section id="top" class="pt-6 pb-16 md:pt-10 md:pb-20">
+        <div class="glass-surface glass-interactive relative p-6 sm:p-8 lg:p-10 rounded-3xl mb-8">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <!-- Portrait photo directly next to bio (unchanged ./avatar.jpg path, centered framing) -->
-            <div class="md:col-span-5 lg:col-span-4 w-full max-w-[340px] sm:max-w-[360px] mx-auto md:max-w-none">
-              <div class="relative rounded-2xl p-1.5 bg-gradient-to-br from-sky-300/25 via-white/5 to-slate-950/60 border border-sky-100/15 shadow-xl group">
+            <!-- Natural 4:3 Landscape Portrait Card (unchanged ./avatar.jpg path, no overscaling) -->
+            <div class="md:col-span-5 lg:col-span-4 w-full max-w-[360px] mx-auto md:max-w-none">
+              <div id="portrait-tilt-card" class="portrait-tilt relative rounded-2xl p-1.5 bg-gradient-to-br from-sky-300/25 via-white/5 to-slate-950/60 border border-sky-100/15 shadow-xl group">
                 <div class="rounded-[12px] overflow-hidden bg-slate-950/90 border border-white/10">
-                  <div class="relative aspect-[10/11] overflow-hidden bg-slate-900 flex items-center justify-center">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-slate-900 flex items-center justify-center">
                     <img
                       src="./avatar.jpg"
                       alt="岳朝泉 (Chao-Cyuan Yue, Brady)"
                       onerror="this.onerror=null;this.src='./avatar.svg';this.className='w-full h-full object-cover object-center';"
-                      class="w-full h-full object-cover object-[65%_68%] scale-[1.24] origin-[100%_76%] group-hover:scale-[1.28] transition-transform duration-500 ease-out"
+                      class="w-full h-full object-cover object-[56%_36%] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     >
-                    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#060b16]/65 to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#060b16]/55 to-transparent pointer-events-none"></div>
                   </div>
-                  <div class="px-4 py-3.5 bg-[#060b16]/90 border-t border-sky-100/10 text-white space-y-1">
+                  <div class="px-4 py-4 bg-[#060b16]/90 border-t border-sky-100/10 text-white space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                      <h3 class="font-bold text-sm sm:text-base tracking-tight text-white">
-                        <span class="lang-zh">岳朝泉 (Brady)</span>
-                        <span class="lang-en">Chao-Cyuan Yue</span>
-                      </h3>
-                      <span class="text-[11px] font-mono text-sky-300/95 whitespace-nowrap">Lionic PPM · 2026</span>
+                      <div>
+                        <h3 class="font-bold text-sm sm:text-base tracking-tight text-white">
+                          <span class="lang-zh">岳朝泉 (Brady)</span>
+                          <span class="lang-en">Chao-Cyuan Yue</span>
+                        </h3>
+                        <p class="text-[11px] font-mono text-slate-300/75 mt-0.5">
+                          <span class="lang-zh">Chao-Cyuan Yue · @ChaoCyuanYue</span>
+                          <span class="lang-en">Brady · 岳朝泉</span>
+                        </p>
+                      </div>
+                      <span class="text-[11px] font-mono text-sky-300 whitespace-nowrap">Lionic PPM</span>
                     </div>
-                    <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-300/80">
-                      <span class="truncate">
-                        <span class="lang-zh">Chao-Cyuan Yue · @ChaoCyuanYue</span>
-                        <span class="lang-en">Brady · 岳朝泉</span>
-                      </span>
-                      <span class="text-sky-200/85 whitespace-nowrap shrink-0">
-                        <span class="lang-zh">20萬+ 社群</span>
-                        <span class="lang-en">200K+ Community</span>
-                      </span>
+                    <div class="pt-2.5 border-t border-sky-100/10 space-y-1.5 text-[11px] text-slate-300/85">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-400"><span class="lang-zh">學歷背景</span><span class="lang-en">Education</span></span>
+                        <span class="font-medium text-slate-100 text-right"><span class="lang-zh">臺南大學資工碩士</span><span class="lang-en">M.S. CS, NUTN</span></span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-400"><span class="lang-zh">互動科普</span><span class="lang-en">AI Project</span></span>
+                        <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 font-medium text-right transition-colors">
+                          <span class="lang-zh">岳讀AI ↗</span><span class="lang-en">YueReadsAI ↗</span>
+                        </a>
+                      </div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-400"><span class="lang-zh">社群經營</span><span class="lang-en">Community</span></span>
+                        <span class="text-sky-200 font-medium text-right">
+                          <span class="lang-zh">20萬+ 社群</span>
+                          <span class="lang-en">200K+ Community</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -274,8 +352,8 @@
                 </h1>
               </div>
 
-              <p class="lang-zh text-slate-200/90 leading-relaxed text-sm sm:text-base max-w-2xl">個性外向、善於溝通協調，面對問題總是主動尋找最佳解決方案。目前在職於鴻璟科技 (Lionic Corporation) 產品專案管理 (Product Project Management, PPM) 部門，作為新進成員正持續學習並熟悉軟硬體專案管理流程，主動協助跨團隊溝通與推進。碩士就讀於國立臺南大學資工所，隸屬 OASE Lab. (知識本體應用暨軟體工程實驗室) 與 NCI-R Lab. (自然溝通智慧與機器人實驗室)，由李健興教授指導，共同參與「台英語AI學伴」研究，參與撰寫 2 篇期刊論文與 5 篇國際會議論文，並於國內多所中小學進行場域實務驗證。近期亦與 AI 協力設計開發互動式科技科普網頁「岳讀AI (YueReadsAI)」，希望讓每個人在探索與遊玩的過程中自然理解科技原理；同時長期深耕科技社群近十年，經營華為 (HUAWEI)、榮耀 (HONOR) 以及三星 (SAMSUNG) 等品牌粉絲社群，成員總數達 20 萬人以上。</p>
-              <p class="lang-en text-slate-200/90 leading-relaxed text-sm sm:text-base max-w-2xl">Outgoing, communicative, and proactive in finding practical solutions to challenges. Currently working in the Product Project Management (PPM) department at Lionic Corporation since 2026—actively learning software and hardware project workflows while supporting cross-team coordination. I am pursuing an M.S. in Computer Science at National University of Tainan (OASE Lab &amp; NCI-R Lab, advised by Prof. Chang-Shing Lee), contributing to the &quot;Taiwanese-English AI Learning Companion&quot; project with 2 co-authored journal articles, 5 international conference papers, and K–12 campus outreach. Recently, I also co-designed and built YueReadsAI with AI—an interactive web platform that explains everyday tech and computer science through playful animations. Alongside academia and tech, I have managed HUAWEI, HONOR, and SAMSUNG fan communities totaling 200,000+ members for nearly a decade.</p>
+              <p class="lang-zh text-slate-200/90 leading-relaxed text-sm sm:text-base max-w-2xl">個性外向、善於溝通協調，面對問題總是主動尋找最佳解決方案。目前在職於鴻璟科技 (Lionic Corporation) 產品專案管理 (Product Project Management, PPM) 部門，作為新進成員正持續學習並熟悉軟硬體專案管理流程，主動協助跨團隊溝通與推進。碩士畢業於國立臺南大學資訊工程學系，在學期間由李健興教授指導，共同參與「台英語AI學伴」研究，參與撰寫 2 篇期刊論文與 5 篇國際會議論文，並於國內多所中小學進行場域實務驗證。近期亦與 AI 協力設計開發互動式科技科普網頁「岳讀AI (YueReadsAI)」，希望讓每個人在探索與遊玩的過程中自然理解科技原理；同時長期深耕科技社群近十年，經營華為 (HUAWEI)、榮耀 (HONOR) 以及三星 (SAMSUNG) 等品牌粉絲社群，成員總數達 20 萬人以上。</p>
+              <p class="lang-en text-slate-200/90 leading-relaxed text-sm sm:text-base max-w-2xl">Outgoing, communicative, and proactive in finding practical solutions to challenges. Currently working in the Product Project Management (PPM) department at Lionic Corporation since 2026—actively learning software and hardware project workflows while supporting cross-team coordination. I hold an M.S. in Computer Science from National University of Tainan, where I was advised by Prof. Chang-Shing Lee and contributed to the &quot;Taiwanese-English AI Learning Companion&quot; project with 2 co-authored journal articles, 5 international conference papers, and K–12 campus outreach. Recently, I also co-designed and built YueReadsAI with AI—an interactive web platform that explains everyday tech and computer science through playful animations. Alongside academia and tech, I have managed HUAWEI, HONOR, and SAMSUNG fan communities totaling 200,000+ members for nearly a decade.</p>
 
               <!-- Featured Project & Social Matrix -->
               <div class="pt-1 flex flex-wrap items-center gap-2">
@@ -310,20 +388,20 @@
         </div>
 
         <!-- Proof metrics -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="glass-panel-subtle p-5 rounded-2xl">
-            <span class="lang-zh block text-2xl font-bold text-white tabular-nums">20 萬+ 人</span>
+        <div id="hero-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div data-reveal="" data-reveal-delay="1" class="glass-panel-subtle glass-interactive p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
+            <span class="lang-zh block text-2xl font-bold text-white tabular-nums"><span data-count-to="20">20</span> 萬+ 人</span>
             <span class="lang-zh text-xs text-slate-300/80">華為/榮耀/三星 手機品牌社群</span>
-            <span class="lang-en block text-2xl font-bold text-white tabular-nums">200K+</span>
+            <span class="lang-en block text-2xl font-bold text-white tabular-nums"><span data-count-to="200">200</span>K+</span>
             <span class="lang-en text-xs text-slate-300/80">HUAWEI / HONOR / SAMSUNG Fan Communities</span>
           </div>
-          <div class="glass-panel-subtle p-5 rounded-2xl">
-            <span class="lang-zh block text-2xl font-bold text-white tabular-nums">7 篇論文</span>
+          <div data-reveal="" data-reveal-delay="2" class="glass-panel-subtle glass-interactive p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
+            <span class="lang-zh block text-2xl font-bold text-white tabular-nums"><span data-count-to="7">7</span> 篇論文</span>
             <span class="lang-zh text-xs text-slate-300/80">參與撰寫 2 篇期刊 + 5 篇會議</span>
-            <span class="lang-en block text-2xl font-bold text-white tabular-nums">7 Papers</span>
+            <span class="lang-en block text-2xl font-bold text-white tabular-nums"><span data-count-to="7">7</span> Papers</span>
             <span class="lang-en text-xs text-slate-300/80">Co-authored 2 Journal + 5 Conference Papers</span>
           </div>
-          <div class="glass-panel-subtle p-5 rounded-2xl">
+          <div data-reveal="" data-reveal-delay="3" class="glass-panel-subtle glass-interactive p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
             <span class="lang-zh block text-2xl font-bold text-white">中 · 英 · 台</span>
             <span class="lang-zh text-xs text-slate-300/80">多語言溝通與國際交流能力</span>
             <span class="lang-en block text-2xl font-bold text-white">ZH · EN · TW</span>
@@ -334,19 +412,45 @@
 
       <!-- Section 01: Projects & Publications -->
       <section id="projects" class="py-20 border-t border-sky-100/12">
-        <div class="mb-10">
-          <span class="text-xs font-medium tracking-wider text-sky-300">Projects &amp; Publications</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
-            <span class="lang-zh">01. 核心專案與學術著作</span>
-            <span class="lang-en">01. Featured Projects &amp; Publications</span>
-          </h2>
-          <p class="lang-zh text-sm text-slate-300/85 mt-1.5 max-w-2xl leading-relaxed">包含與 AI 協力開發的互動科技科普網頁「岳讀AI」、鴻璟科技 (Lionic) PPM 產品管理實務學習、國立臺南大學李健興教授「台英語AI學伴」（參與撰寫 2 篇期刊與 5 篇國際會議論文），以及華為、榮耀、三星品牌逾 20 萬人科技社群經營。</p>
-          <p class="lang-en text-sm text-slate-300/85 mt-1.5 max-w-2xl leading-relaxed">Featuring YueReadsAI (an interactive tech explainer co-built with AI), on-the-job PPM learning at Lionic Corporation, the Taiwanese-English AI Learning Companion research at NUTN (2 journal &amp; 5 conference papers co-authored), and 200K+ tech communities.</p>
+        <div data-reveal="" class="space-y-5 mb-10">
+          <div>
+            <span class="text-xs font-medium tracking-wider text-sky-300">Projects &amp; Publications</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+              <span class="lang-zh">01. 核心專案與學術著作</span>
+              <span class="lang-en">01. Featured Projects &amp; Publications</span>
+            </h2>
+            <p class="lang-zh text-sm text-slate-300/85 mt-1.5 max-w-3xl leading-relaxed">包含與 AI 協力開發的互動科技科普網頁「岳讀AI」、鴻璟科技 (Lionic) PPM 產品管理實務學習、國立臺南大學李健興教授「台英語AI學伴」（參與撰寫 2 篇期刊與 5 篇國際會議論文），以及華為、榮耀、三星品牌逾 20 萬人科技社群經營。</p>
+            <p class="lang-en text-sm text-slate-300/85 mt-1.5 max-w-3xl leading-relaxed">Featuring YueReadsAI (an interactive tech explainer co-built with AI), on-the-job PPM learning at Lionic Corporation, the Taiwanese-English AI Learning Companion research at NUTN (2 journal &amp; 5 conference papers co-authored), and 200K+ tech communities.</p>
+          </div>
+
+          <!-- Clean Wrapping Interactive Category Filter Tabs (no native scrollbar) -->
+          <div class="glass-panel-subtle inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl">
+            <button type="button" data-filter="all" onclick="window.setProjectFilter && window.setProjectFilter('all')" class="filter-tab-active px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white cursor-pointer">
+              <span class="lang-zh">全部成果</span>
+              <span class="lang-en">All Work</span>
+            </button>
+            <button type="button" data-filter="ai" onclick="window.setProjectFilter && window.setProjectFilter('ai')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+              <span class="lang-zh">AI 專案與學伴</span>
+              <span class="lang-en">AI Projects</span>
+            </button>
+            <button type="button" data-filter="pm" onclick="window.setProjectFilter && window.setProjectFilter('pm')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+              <span class="lang-zh">產品專案管理 (PPM)</span>
+              <span class="lang-en">PPM Practice</span>
+            </button>
+            <button type="button" data-filter="publications" onclick="window.setProjectFilter && window.setProjectFilter('publications')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+              <span class="lang-zh">參與撰寫著作 (7篇)</span>
+              <span class="lang-en">Publications (7)</span>
+            </button>
+            <button type="button" data-filter="community" onclick="window.setProjectFilter && window.setProjectFilter('community')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+              <span class="lang-zh">科技社群 (20萬人)</span>
+              <span class="lang-en">Communities (200K+)</span>
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           
-          <article class="lang-zh glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 ring-1 ring-sky-400/30">
+          <article data-reveal="" data-category="ai" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30 ring-1 ring-sky-400/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI 互動應用與學伴 · 2026 - 現在</span>
@@ -361,7 +465,7 @@
               <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">前往體驗岳讀AI →</a>
             </div>
           </article>
-          <article class="lang-zh glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="pm" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>產品專案管理 (PPM) · 2026 - 現在</span>
@@ -376,7 +480,7 @@
               
             </div>
           </article>
-          <article class="lang-zh glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="ai" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI 互動應用與學伴 · 2024 - 2026</span>
@@ -384,14 +488,14 @@
               </div>
               <h3 class="text-lg font-bold text-white">台英語AI學伴與跨國人機協同學習推廣</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">參與李健興教授跨國研究計畫，參與撰寫 2 篇期刊 + 5 篇國際會議論文，實施校園場域實證</p>
-              <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">參與國立臺南大學 OASE Lab. 與 NCI-R Lab. 李健興教授團隊之「台英語AI學伴」研究計畫。協助模型建置、系統測試，並親赴國內多所國中小學校園進行場域教學驗證與成果推廣。</p>
+              <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">碩士期間參與國立臺南大學李健興教授指導之「台英語AI學伴」研究計畫。協助模型建置、系統測試，並親赴國內多所國中小學校園進行場域教學驗證與成果推廣。</p>
             </div>
             <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
               <span class="font-mono text-slate-200/90">Python · Generative AI · LLM 應用 · 台英語多語言互動</span>
               
             </div>
           </article>
-          <article class="lang-zh glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="community" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>科技社群營運 (20萬人) · 2015 - 現在</span>
@@ -406,7 +510,7 @@
               
             </div>
           </article>
-          <article class="lang-zh glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="community" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>科技社群營運 (20萬人) · 2021 - 現在</span>
@@ -422,7 +526,7 @@
             </div>
           </article>
           
-          <article class="lang-en glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 ring-1 ring-sky-400/30">
+          <article data-reveal="" data-category="ai" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30 ring-1 ring-sky-400/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI Web &amp; Co-Learning · 2026 – Present</span>
@@ -437,7 +541,7 @@
               <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">Visit YueReadsAI →</a>
             </div>
           </article>
-          <article class="lang-en glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="pm" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>Product Project Management (PPM) · 2026 – Present</span>
@@ -452,7 +556,7 @@
               
             </div>
           </article>
-          <article class="lang-en glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="ai" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI Web &amp; Co-Learning · 2024 – 2026</span>
@@ -460,14 +564,14 @@
               </div>
               <h3 class="text-lg font-bold text-white">Taiwanese-English AI Learning Companion &amp; Co-Learning Outreach</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">Member of Prof. Chang-Shing Lee’s international research team; co-authored 2 journal articles &amp; 5 international conference papers with K–12 field trials.</p>
-              <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">Participated in the &quot;Taiwanese-English AI Learning Companion&quot; project at National University of Tainan’s OASE Lab &amp; NCI-R Lab under Prof. Chang-Shing Lee. Assisted with system testing, multilingual interaction workflows, and on-site teaching trials across Taiwanese K–12 schools.</p>
+              <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">Participated in the &quot;Taiwanese-English AI Learning Companion&quot; project during my M.S. studies at National University of Tainan under Prof. Chang-Shing Lee. Assisted with system testing, multilingual interaction workflows, and on-site teaching trials across Taiwanese K–12 schools.</p>
             </div>
             <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
               <span class="font-mono text-slate-200/90">Python · Generative AI · LLM Applications · Taiwanese-English Interaction</span>
               
             </div>
           </article>
-          <article class="lang-en glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="community" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>Tech Communities (200K+) · 2015 – Present</span>
@@ -482,7 +586,7 @@
               
             </div>
           </article>
-          <article class="lang-en glass-surface p-6 sm:p-7 rounded-2xl flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+          <article data-reveal="" data-category="community" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>Tech Communities (200K+) · 2021 – Present</span>
@@ -500,15 +604,15 @@
         </div>
 
         <!-- Academic Publications -->
-        <div class="glass-surface p-6 sm:p-8 rounded-2xl space-y-8">
+        <div id="publications-card" data-reveal="" class="glass-surface glass-interactive p-6 sm:p-8 rounded-2xl space-y-8">
           <div class="pb-4 border-b border-sky-100/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 class="text-lg font-bold text-white">
               <span class="lang-zh">參與撰寫學術著作 (Academic Publications) · 7 篇</span>
               <span class="lang-en">Co-Authored Academic Publications (7 Papers)</span>
             </h3>
             <p class="text-xs text-slate-300/80">
-              <span class="lang-zh">國立臺南大學 OASE Lab. 與 NCI-R Lab. · 李健興教授研究團隊 · 共同參與撰寫</span>
-              <span class="lang-en">National University of Tainan · OASE Lab &amp; NCI-R Lab · Prof. Chang-Shing Lee Team</span>
+              <span class="lang-zh">國立臺南大學資工所碩士期間 · 指導教授：李健興教授 · 共同參與撰寫</span>
+              <span class="lang-en">National University of Tainan (M.S. CS) · Advised by Prof. Chang-Shing Lee · Co-authored</span>
             </p>
           </div>
 
@@ -576,27 +680,29 @@
 
       <!-- Section 02: Experience, Education & Languages -->
       <section id="experience" class="py-20 border-t border-sky-100/12">
-        <div class="mb-10">
+        <div data-reveal="" class="mb-10">
           <span class="text-xs font-medium tracking-wider text-sky-300">Career &amp; Journey</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
             <span class="lang-zh">02. 經歷與歷程</span>
             <span class="lang-en">02. Experience &amp; Education</span>
           </h2>
-          <p class="lang-zh text-sm text-slate-300/85 mt-1.5 max-w-xl leading-relaxed">從科技社群經營、國立臺南大學 OASE Lab. 與 NCI-R Lab. AI 學術研發推廣，到鴻璟科技 (Lionic) PPM 產品專案管理之實務歷程。</p>
-          <p class="lang-en text-sm text-slate-300/85 mt-1.5 max-w-xl leading-relaxed">My journey from managing 200K+ tech fan communities and AI campus outreach at NUTN OASE &amp; NCI-R Labs to learning Product Project Management (PPM) at Lionic Corporation.</p>
+          <p class="lang-zh text-sm text-slate-300/85 mt-1.5 max-w-xl leading-relaxed">從科技社群經營、國立臺南大學碩士期間 AI 研發與校園推廣，到鴻璟科技 (Lionic) PPM 產品專案管理之實務歷程。</p>
+          <p class="lang-en text-sm text-slate-300/85 mt-1.5 max-w-xl leading-relaxed">My journey from managing 200K+ tech fan communities and graduate AI research outreach at NUTN to learning Product Project Management (PPM) at Lionic Corporation.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           <!-- Work History -->
-          <div class="lg:col-span-8 glass-surface p-6 sm:p-8 rounded-2xl space-y-6">
+          <div data-reveal="" class="lg:col-span-8 glass-surface glass-interactive p-6 sm:p-8 rounded-2xl space-y-6">
             <h3 class="text-base font-bold text-white pb-4 border-b border-sky-100/12">
               <span class="lang-zh">工作與研發經歷 (Work History)</span>
               <span class="lang-en">Work &amp; Research History</span>
             </h3>
-            <div class="space-y-10 pl-5 border-l border-sky-100/18">
+            <div id="exp-timeline" class="relative space-y-10 pl-5">
+              <div aria-hidden="true" class="absolute left-0 top-1.5 bottom-1.5 w-[1.5px] bg-sky-100/16 rounded-full"></div>
+              <div id="exp-timeline-fill" aria-hidden="true" class="absolute left-0 top-1.5 bottom-1.5 w-[1.5px] bg-gradient-to-b from-blue-500 via-sky-400 to-cyan-300 rounded-full origin-top" style="transform: scaleY(0.18);"></div>
               
-          <div class="lang-zh relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-sky-400 ring-4 ring-sky-400/20"></div>
+          <div class="lang-zh relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-sky-400 ring-4 ring-sky-400/20"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>產品專案管理 (Product Project Management, PPM)</span>
@@ -611,8 +717,8 @@
             </ul>
             <div class="text-[11px] font-mono text-slate-300/75 pt-1">專案管理流程學習 · 跨部門溝通協作 · 任務進度追蹤 · 問題排查與解決</div>
           </div>
-          <div class="lang-zh relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500"></div>
+          <div class="lang-zh relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-slate-500"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>AI 應用研發與場域推廣 / 講師</span>
@@ -620,15 +726,15 @@
               </h4>
               <span class="text-xs font-mono text-slate-400 tabular-nums">2024 - 2026</span>
             </div>
-            <div class="text-xs text-slate-300/80 mb-2">國立臺南大學 OASE Lab. 與 NCI-R Lab. · <span class="text-sky-300">李健興教授研究團隊</span> · 台南市東區</div>
+            <div class="text-xs text-slate-300/80 mb-2">國立臺南大學 資訊工程學系 · <span class="text-sky-300">碩士研究期間 · 李健興教授指導</span> · 台南市東區</div>
             <p class="text-sm text-slate-200/90 mb-3 leading-relaxed">參與「台英語AI學伴」產學與前瞻計畫，共同參與撰寫 2 篇期刊與 5 篇國際會議論文，協助系統測試與校園現場教學驗證。</p>
             <ul class="text-xs text-slate-300/85 space-y-1.5 mb-2">
               <li class="flex items-start gap-1.5"><span class="text-sky-400">✓</span><span>參與撰寫 2 篇期刊論文與 5 篇國際會議論文，理論與實務並重</span></li><li class="flex items-start gap-1.5"><span class="text-sky-400">✓</span><span>深入國內多所國中小學校園擔任推廣講師，引導學童與台英語AI學伴人機協同互動</span></li><li class="flex items-start gap-1.5"><span class="text-sky-400">✓</span><span>隨指導教授參與海外研究與國際學術研討會交流活動</span></li>
             </ul>
             <div class="text-[11px] font-mono text-slate-300/75 pt-1">台英語AI學伴 · Python · Generative AI · 系統測試 · 學術論文參與撰寫 · 教學推廣演說</div>
           </div>
-          <div class="lang-zh relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-sky-400 ring-4 ring-sky-400/20"></div>
+          <div class="lang-zh relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-sky-400 ring-4 ring-sky-400/20"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>科技社群創辦管理者 / 品牌合作主理人</span>
@@ -643,8 +749,8 @@
             </ul>
             <div class="text-[11px] font-mono text-slate-300/75 pt-1">社群營運策略 · 活動企劃主持 · 品牌開箱合作 · 用戶需求提煉 · 外向溝通表達</div>
           </div>
-          <div class="lang-zh relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500"></div>
+          <div class="lang-zh relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-slate-500"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>銷售人員 / 實習生</span>
@@ -660,8 +766,8 @@
             <div class="text-[11px] font-mono text-slate-300/75 pt-1">顧客需求分析 · 口語表達溝通 · 應變能力 · 軟硬體基本除錯</div>
           </div>
               
-          <div class="lang-en relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-sky-400 ring-4 ring-sky-400/20"></div>
+          <div class="lang-en relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-sky-400 ring-4 ring-sky-400/20"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>Product Project Management (PPM)</span>
@@ -676,8 +782,8 @@
             </ul>
             <div class="text-[11px] font-mono text-slate-300/75 pt-1">PPM Workflow Learning · Cross-Team Collaboration · Progress Tracking · Problem-Solving</div>
           </div>
-          <div class="lang-en relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500"></div>
+          <div class="lang-en relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-slate-500"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>AI Application Research &amp; Field Outreach Instructor</span>
@@ -685,15 +791,15 @@
               </h4>
               <span class="text-xs font-mono text-slate-400 tabular-nums">2024 – 2026</span>
             </div>
-            <div class="text-xs text-slate-300/80 mb-2">National University of Tainan — OASE Lab &amp; NCI-R Lab · <span class="text-sky-300">Prof. Chang-Shing Lee Research Team</span> · Tainan, Taiwan</div>
+            <div class="text-xs text-slate-300/80 mb-2">National University of Tainan — Dept. of Computer Science · <span class="text-sky-300">Graduate Research · Advised by Prof. Chang-Shing Lee</span> · Tainan, Taiwan</div>
             <p class="text-sm text-slate-200/90 mb-3 leading-relaxed">Contributed to the &quot;Taiwanese-English AI Learning Companion&quot; initiative, co-authoring 2 journal articles and 5 international conference papers while supporting system testing and K–12 campus demonstrations.</p>
             <ul class="text-xs text-slate-300/85 space-y-1.5 mb-2">
               <li class="flex items-start gap-1.5"><span class="text-sky-400">✓</span><span>Co-authored 2 journal papers and 5 international conference papers bridging theory and practice</span></li><li class="flex items-start gap-1.5"><span class="text-sky-400">✓</span><span>Led on-site K–12 school outreach workshops guiding students in human–AI co-learning sessions</span></li><li class="flex items-start gap-1.5"><span class="text-sky-400">✓</span><span>Participated in overseas research exchanges and international academic conferences with the lab</span></li>
             </ul>
             <div class="text-[11px] font-mono text-slate-300/75 pt-1">Taiwanese-English AI Companion · Python · Generative AI · System Testing · Academic Co-Authoring · Public Speaking</div>
           </div>
-          <div class="lang-en relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-sky-400 ring-4 ring-sky-400/20"></div>
+          <div class="lang-en relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-sky-400 ring-4 ring-sky-400/20"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>Tech Community Founder / Brand Collaboration Lead</span>
@@ -708,8 +814,8 @@
             </ul>
             <div class="text-[11px] font-mono text-slate-300/75 pt-1">Community Operations · Event Planning &amp; Hosting · Brand Collaborations · User Insights · Outgoing Communication</div>
           </div>
-          <div class="lang-en relative pl-5">
-            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500"></div>
+          <div class="lang-en relative pl-5 group">
+            <div class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full transition-transform duration-200 group-hover:scale-125 bg-slate-500"></div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1 gap-1">
               <h4 class="font-bold text-white flex flex-wrap items-center gap-2">
                 <span>Retail Sales Specialist / Intern</span>
@@ -729,7 +835,7 @@
 
           <!-- Education, Languages & Traits -->
           <div class="lg:col-span-4 space-y-6">
-            <div class="glass-surface rounded-2xl p-6 space-y-4">
+            <div data-reveal="" data-reveal-delay="1" class="glass-surface glass-interactive rounded-2xl p-6 space-y-4">
               <h3 class="text-base font-bold text-white pb-3 border-b border-sky-100/12">
                 <span class="lang-zh">學歷與研究背景 (Education)</span>
                 <span class="lang-en">Education &amp; Research</span>
@@ -737,10 +843,10 @@
               <div class="divide-y divide-sky-100/10">
                 
           <div class="lang-zh py-4 first:pt-1 last:pb-0">
-            <span class="text-xs font-mono text-slate-400 tabular-nums">2024/9 - 2026/7 (在讀中 / 預計 115 年 7 月畢業)</span>
+            <span class="text-xs font-mono text-slate-400 tabular-nums">2024/9 - 2026/7 (已畢業)</span>
             <h4 class="text-sm font-bold text-white mt-1">資訊工程學系 碩士 (M.S. in Computer Science)</h4>
             <p class="text-xs text-slate-200/90 mt-0.5">國立臺南大學 (National University of Tainan)</p>
-            <p class="text-xs text-slate-300/80 mt-2 leading-relaxed">研究方向：台英語人機協同學習、人工智慧學伴應用。指導教授：李健興教授。實驗室：OASE Lab. (知識本體應用暨軟體工程實驗室) 與 NCI-R Lab. (自然溝通智慧與機器人實驗室)。參與撰寫 2 篇期刊論文與 5 篇國際會議論文，多次赴海外參與研討會並於國內多校擔任推廣講師。</p>
+            <p class="text-xs text-slate-300/80 mt-2 leading-relaxed">研究方向：台英語人機協同學習、人工智慧學伴應用。指導教授：李健興教授。在學期間參與撰寫 2 篇期刊論文與 5 篇國際會議論文，多次赴海外參與研討會並於國內多校擔任推廣講師。</p>
           </div>
           <div class="lang-zh py-4 first:pt-1 last:pb-0">
             <span class="text-xs font-mono text-slate-400 tabular-nums">2020/9 - 2024/7</span>
@@ -756,10 +862,10 @@
           </div>
                 
           <div class="lang-en py-4 first:pt-1 last:pb-0">
-            <span class="text-xs font-mono text-slate-400 tabular-nums">2024/09 – 2026/07 (Expected July 2026)</span>
+            <span class="text-xs font-mono text-slate-400 tabular-nums">2024/09 – 2026/07 (Graduated)</span>
             <h4 class="text-sm font-bold text-white mt-1">M.S. in Computer Science</h4>
             <p class="text-xs text-slate-200/90 mt-0.5">National University of Tainan (NUTN)</p>
-            <p class="text-xs text-slate-300/80 mt-2 leading-relaxed">Focus: Taiwanese-English human-machine co-learning and AI learning companion applications. Advisor: Prof. Chang-Shing Lee. Labs: OASE Lab (Ontology Application &amp; Software Engineering) and NCI-R Lab (Natural Communication Intelligence &amp; Robotics). Co-authored 2 journal papers &amp; 5 conference papers.</p>
+            <p class="text-xs text-slate-300/80 mt-2 leading-relaxed">Focus: Taiwanese-English human-machine co-learning and AI learning companion applications. Advisor: Prof. Chang-Shing Lee. Co-authored 2 journal papers &amp; 5 international conference papers during graduate studies.</p>
           </div>
           <div class="lang-en py-4 first:pt-1 last:pb-0">
             <span class="text-xs font-mono text-slate-400 tabular-nums">2020/09 – 2024/07</span>
@@ -776,7 +882,7 @@
               </div>
             </div>
 
-            <div class="glass-surface rounded-2xl p-6 space-y-4">
+            <div data-reveal="" data-reveal-delay="2" class="glass-surface glass-interactive rounded-2xl p-6 space-y-4">
               <h3 class="text-base font-bold text-white pb-3 border-b border-sky-100/12">
                 <span class="lang-zh">語言能力與認證 (Languages)</span>
                 <span class="lang-en">Languages &amp; Licenses</span>
@@ -843,7 +949,7 @@
               </div>
             </div>
 
-            <div class="glass-panel-subtle rounded-2xl p-6 text-xs text-slate-200/85 space-y-2.5">
+            <div data-reveal="" data-reveal-delay="3" class="glass-panel-subtle glass-interactive rounded-2xl p-6 text-xs text-slate-200/85 space-y-2.5">
               <h4 class="font-semibold text-white">
                 <span class="lang-zh">產品專案管理 (PPM) 特質與優勢</span>
                 <span class="lang-en">PPM Traits &amp; Personal Strengths</span>
@@ -857,7 +963,7 @@
 
       <!-- Section 03: Skills -->
       <section id="skills" class="py-20 border-t border-sky-100/12">
-        <div class="mb-10">
+        <div data-reveal="" class="mb-10">
           <span class="text-xs font-medium tracking-wider text-sky-300">Skills &amp; Competencies</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
             <span class="lang-zh">03. 專業技能與核心特質</span>
@@ -869,7 +975,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          <div class="lang-zh glass-surface p-6 rounded-2xl space-y-4">
+          <div data-reveal="" data-reveal-delay="1" class="lang-zh glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">產品專案管理 (在職學習與推進)</h3>
             <div class="divide-y divide-sky-100/10">
               
@@ -895,7 +1001,7 @@
               </div>
             </div>
           </div>
-          <div class="lang-zh glass-surface p-6 rounded-2xl space-y-4">
+          <div data-reveal="" data-reveal-delay="2" class="lang-zh glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">人工智慧與研究實務 (AI &amp; Research)</h3>
             <div class="divide-y divide-sky-100/10">
               
@@ -925,7 +1031,7 @@
               </div>
             </div>
           </div>
-          <div class="lang-zh glass-surface p-6 rounded-2xl space-y-4">
+          <div data-reveal="" data-reveal-delay="3" class="lang-zh glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">社群營運、語言能力與特質</h3>
             <div class="divide-y divide-sky-100/10">
               
@@ -948,7 +1054,7 @@
             </div>
           </div>
           
-          <div class="lang-en glass-surface p-6 rounded-2xl space-y-4">
+          <div data-reveal="" data-reveal-delay="1" class="lang-en glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">Product Project Management (Learning &amp; Practice)</h3>
             <div class="divide-y divide-sky-100/10">
               
@@ -974,7 +1080,7 @@
               </div>
             </div>
           </div>
-          <div class="lang-en glass-surface p-6 rounded-2xl space-y-4">
+          <div data-reveal="" data-reveal-delay="2" class="lang-en glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">AI Applications &amp; Research Practice</h3>
             <div class="divide-y divide-sky-100/10">
               
@@ -1004,7 +1110,7 @@
               </div>
             </div>
           </div>
-          <div class="lang-en glass-surface p-6 rounded-2xl space-y-4">
+          <div data-reveal="" data-reveal-delay="3" class="lang-en glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">Community, Languages &amp; Personal Strengths</h3>
             <div class="divide-y divide-sky-100/10">
               
@@ -1031,7 +1137,7 @@
 
       <!-- Contact Section -->
       <section id="contact" class="py-20 border-t border-sky-100/12 text-center">
-        <div class="glass-surface p-8 sm:p-10 rounded-3xl space-y-5">
+        <div data-reveal="" class="glass-surface glass-interactive p-8 sm:p-10 rounded-3xl space-y-5">
           <h2 class="text-2xl font-bold text-white">
             <span class="lang-zh">聯絡我與社群連結</span>
             <span class="lang-en">Contact &amp; Social Links</span>
@@ -1073,14 +1179,41 @@
     </footer>
   </div>
 
-  <!-- Zero-Dependency Language Switcher (ZH / EN persisted in localStorage) -->
+  <!-- Floating Back-to-Top Button with Circular Scroll Progress Ring -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Back to top"
+    title="回到頂部 / Back to top"
+    class="fixed right-5 bottom-5 sm:right-7 sm:bottom-7 z-40 w-11 h-11 rounded-full glass-surface flex items-center justify-center text-sky-200 hover:text-white hover:-translate-y-0.5 transition-all duration-300 cursor-pointer opacity-0 translate-y-3 pointer-events-none"
+  >
+    <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(186,218,255,0.14)" stroke-width="1.5"></circle>
+      <circle id="btt-ring" cx="22" cy="22" r="20" fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66"></circle>
+    </svg>
+    <svg class="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Zero-Dependency Language Switcher, Filter Tabs & Restrained Editorial Motion -->
   <script>
     (function () {
+      function revealVisibleNow() {
+        var vh = window.innerHeight || 900;
+        var nodes = document.querySelectorAll('[data-reveal]:not(.is-visible)');
+        for (var i = 0; i < nodes.length; i++) {
+          var rect = nodes[i].getBoundingClientRect();
+          if (rect.width > 0 && rect.top < vh * 0.98) {
+            nodes[i].classList.add('is-visible');
+          }
+        }
+      }
+
       function applyLang(lang) {
         var next = lang === 'en' ? 'en' : 'zh';
         document.documentElement.setAttribute('data-lang', next);
         document.documentElement.lang = next === 'en' ? 'en' : 'zh-TW';
         try { localStorage.setItem('portfolio_lang', next); } catch (e) {}
+        requestAnimationFrame(revealVisibleNow);
       }
       try {
         var saved = localStorage.getItem('portfolio_lang');
@@ -1090,6 +1223,175 @@
         var current = document.documentElement.getAttribute('data-lang') || 'zh';
         applyLang(current === 'zh' ? 'en' : 'zh');
       };
+
+      // Interactive Project Category Filter Tabs (composes safely with .lang-zh / .lang-en)
+      window.setProjectFilter = function (cat) {
+        var grid = document.getElementById('projects-grid');
+        var pubCard = document.getElementById('publications-card');
+        var tabs = document.querySelectorAll('[data-filter]');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle('filter-tab-active', tabs[i].getAttribute('data-filter') === cat);
+        }
+        if (grid) {
+          grid.classList.toggle('filter-hidden', cat === 'publications');
+          var cards = grid.querySelectorAll('[data-category]');
+          for (var j = 0; j < cards.length; j++) {
+            var match = cat === 'all' || cards[j].getAttribute('data-category') === cat;
+            cards[j].classList.toggle('filter-hidden', !match);
+          }
+        }
+        if (pubCard) {
+          var showPub = cat === 'all' || cat === 'publications';
+          pubCard.classList.toggle('filter-hidden', !showPub);
+        }
+        requestAnimationFrame(function () {
+          revealVisibleNow();
+          updateScrollUI();
+        });
+      };
+
+      // Reading progress hairline, active section spy, timeline fill & circular back-to-top ring
+      var progressEl = document.getElementById('reading-progress');
+      var timelineEl = document.getElementById('exp-timeline');
+      var timelineFillEl = document.getElementById('exp-timeline-fill');
+      var bttBtn = document.getElementById('back-to-top');
+      var bttRing = document.getElementById('btt-ring');
+      var sectionIds = ['projects', 'experience', 'skills', 'contact'];
+      var navLinks = document.querySelectorAll('[data-nav]');
+      var scrollTicking = false;
+
+      if (bttBtn) {
+        bttBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      function updateScrollUI() {
+        scrollTicking = false;
+        var top = window.scrollY || document.documentElement.scrollTop || 0;
+        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var pct = Math.min(1, Math.max(0, top / max));
+        if (progressEl) progressEl.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+
+        if (bttBtn && bttRing) {
+          var showBtt = pct > 0.12;
+          bttBtn.classList.toggle('opacity-0', !showBtt);
+          bttBtn.classList.toggle('translate-y-3', !showBtt);
+          bttBtn.classList.toggle('pointer-events-none', !showBtt);
+          bttBtn.classList.toggle('opacity-100', showBtt);
+          bttBtn.classList.toggle('translate-y-0', showBtt);
+          bttRing.style.strokeDashoffset = (125.66 * (1 - pct)).toFixed(2);
+        }
+
+        if (timelineEl && timelineFillEl) {
+          var tr = timelineEl.getBoundingClientRect();
+          var vh = window.innerHeight || 900;
+          var anchor = vh * 0.65;
+          var ratio = Math.min(1, Math.max(0.18, (anchor - tr.top) / Math.max(1, tr.height)));
+          timelineFillEl.style.transform = 'scaleY(' + ratio.toFixed(4) + ')';
+        }
+
+        var active = '';
+        var probe = top + 160;
+        for (var i = 0; i < sectionIds.length; i++) {
+          var sec = document.getElementById(sectionIds[i]);
+          if (sec && sec.offsetTop <= probe) active = sectionIds[i];
+        }
+        if (top + window.innerHeight >= document.documentElement.scrollHeight - 40) active = 'contact';
+        for (var j = 0; j < navLinks.length; j++) {
+          var isMatch = navLinks[j].getAttribute('data-nav') === active;
+          navLinks[j].classList.toggle('nav-link-active', isMatch);
+        }
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Safe progressive-enhancement scroll reveal
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('motion-enhanced');
+        revealVisibleNow();
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              io.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+
+        var allReveals = document.querySelectorAll('[data-reveal]');
+        for (var k = 0; k < allReveals.length; k++) {
+          if (!allReveals[k].classList.contains('is-visible')) io.observe(allReveals[k]);
+        }
+        setTimeout(revealVisibleNow, 900);
+
+        // Smooth metric count-up on reveal
+        var metricsWrap = document.getElementById('hero-metrics');
+        if (metricsWrap) {
+          var countDone = false;
+          var mio = new IntersectionObserver(function (entries) {
+            if (entries[0] && entries[0].isIntersecting && !countDone) {
+              countDone = true;
+              mio.disconnect();
+              var nums = metricsWrap.querySelectorAll('[data-count-to]');
+              var startTs = performance.now();
+              var dur = 760;
+              function step(now) {
+                var p = Math.min(1, (now - startTs) / dur);
+                var eased = 1 - Math.pow(1 - p, 3);
+                for (var n = 0; n < nums.length; n++) {
+                  var target = parseInt(nums[n].getAttribute('data-count-to'), 10) || 0;
+                  nums[n].textContent = String(Math.max(1, Math.round(eased * target)));
+                }
+                if (p < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            }
+          }, { threshold: 0.35 });
+          mio.observe(metricsWrap);
+        }
+      }
+
+      // Subtle optical glass sheen + 3D portrait card tilt on hover-capable fine pointers
+      if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var hoverCard = null, hx = 0, hy = 0, hRaf = 0;
+        document.addEventListener('pointermove', function (e) {
+          var card = e.target && e.target.closest ? e.target.closest('.glass-interactive') : null;
+          if (!card) { hoverCard = null; return; }
+          hoverCard = card; hx = e.clientX; hy = e.clientY;
+          if (!hRaf) {
+            hRaf = requestAnimationFrame(function () {
+              hRaf = 0;
+              if (!hoverCard) return;
+              var r = hoverCard.getBoundingClientRect();
+              hoverCard.style.setProperty('--mx', Math.round(hx - r.left) + 'px');
+              hoverCard.style.setProperty('--my', Math.round(hy - r.top) + 'px');
+            });
+          }
+        }, { passive: true });
+
+        var tiltCard = document.getElementById('portrait-tilt-card');
+        if (tiltCard) {
+          tiltCard.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            var r = tiltCard.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width - 0.5;
+            var py = (e.clientY - r.top) / r.height - 0.5;
+            tiltCard.style.transform = 'perspective(900px) rotateX(' + (-py * 8).toFixed(2) + 'deg) rotateY(' + (px * 8).toFixed(2) + 'deg)';
+          }, { passive: true });
+          tiltCard.addEventListener('pointerleave', function () {
+            tiltCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+          });
+        }
+      }
     })();
   </script>
 
@@ -1103,7 +1405,7 @@
       if (!gl) { canvas.style.display = 'none'; return; }
 
       var vsSource = "\nattribute vec2 a_position;\nvoid main() {\n  gl_Position = vec4(a_position, 0.0, 1.0);\n}\n";
-      var fsSource = "\nprecision highp float;\n\nuniform vec2 u_resolution;\nuniform float u_time;\nuniform float u_lightMix;\n\nfloat hash11(float p) {\n  p = fract(p * 0.1031);\n  p *= p + 33.33;\n  p *= p + p;\n  return fract(p);\n}\n\nfloat hash21(vec2 p) {\n  p = fract(p * vec2(123.34, 456.21));\n  p += dot(p, p + 45.32);\n  return fract(p.x * p.y);\n}\n\nfloat valueNoise(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  float a = hash21(i);\n  float b = hash21(i + vec2(1.0, 0.0));\n  float c = hash21(i + vec2(0.0, 1.0));\n  float d = hash21(i + vec2(1.0, 1.0));\n  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);\n}\n\n// 3-octave FBM with rotated octaves for smooth, natural organic turbulence\nfloat fbm3(vec2 p) {\n  float value = 0.0;\n  float amp = 0.54;\n  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);\n  for (int i = 0; i < 3; i++) {\n    value += amp * valueNoise(p);\n    p = rot * p * 2.03 + vec2(17.13, 31.71);\n    amp *= 0.5;\n  }\n  return value;\n}\n\n// Evaluate underlying two-stage domain-warped fluid color at a given UV\nvec3 sampleFluid(vec2 uv, float aspect, float t, float lightMix) {\n  // Continuous monotonic drift with incommensurate irrational vectors (no short-cycle ping-pong)\n  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5) * 1.65;\n\n  vec2 driftQ1 = vec2(0.052, 0.031) * t;\n  vec2 driftQ2 = vec2(-0.037, 0.061) * t;\n  vec2 driftR1 = vec2(0.029, -0.047) * t;\n  vec2 driftR2 = vec2(-0.043, -0.023) * t;\n\n  // Stage 1 domain warping\n  vec2 q = vec2(\n    fbm3(p + driftQ1 + vec2(1.4, 4.9)),\n    fbm3(p + driftQ2 + vec2(8.3, 2.6))\n  );\n\n  // Stage 2 domain warping\n  vec2 r = vec2(\n    fbm3(p + 2.25 * q + driftR1 + vec2(3.7, 9.2)),\n    fbm3(p + 2.25 * q + driftR2 + vec2(6.1, 1.9))\n  );\n\n  float f = fbm3(p + 2.05 * r + vec2(0.021, 0.017) * t);\n\n  // Directional luminance: Top-Right Bright (uv -> 1,1), Bottom-Left Dark (uv -> 0,0)\n  float diag = clamp(uv.x * 0.54 + uv.y * 0.58 - 0.06, 0.0, 1.0);\n  float topRightGlow = smoothstep(0.18, 1.08, uv.x * 0.62 + uv.y * 0.68);\n\n  // Combine organic warp density with top-right-to-bottom-left lighting gradient\n  float tone = clamp(\n    diag * 0.62 +\n    f * 0.34 +\n    (r.x - 0.5) * 0.20 +\n    (q.y - 0.5) * 0.10 +\n    topRightGlow * 0.14 - 0.08,\n    0.0,\n    1.0\n  );\n\n  // Curated Dark Palette: Obsidian Glacier (Deep Indigo -> Cobalt -> Glacier Blue -> Ice Pearl)\n  vec3 d0 = vec3(0.020, 0.031, 0.062);\n  vec3 d1 = vec3(0.047, 0.094, 0.196);\n  vec3 d2 = vec3(0.102, 0.255, 0.490);\n  vec3 d3 = vec3(0.285, 0.565, 0.835);\n  vec3 d4 = vec3(0.810, 0.910, 0.992);\n\n  vec3 darkCol = mix(d0, d1, smoothstep(0.00, 0.28, tone));\n  darkCol = mix(darkCol, d2, smoothstep(0.24, 0.58, tone));\n  darkCol = mix(darkCol, d3, smoothstep(0.52, 0.82, tone));\n  darkCol = mix(darkCol, d4, smoothstep(0.76, 1.00, tone) * (0.45 + 0.55 * topRightGlow));\n\n  // Subtle secondary iridescent slate-indigo swirl variation\n  float vein = smoothstep(0.35, 0.85, r.y) * smoothstep(0.15, 0.90, diag);\n  darkCol += vec3(0.035, 0.075, 0.145) * vein * 0.55;\n\n  // Harmonized Light Palette (when user switches to Light Mode): Frost Slate -> Pearl White\n  vec3 l0 = vec3(0.735, 0.792, 0.875);\n  vec3 l1 = vec3(0.815, 0.865, 0.935);\n  vec3 l2 = vec3(0.885, 0.925, 0.972);\n  vec3 l3 = vec3(0.955, 0.976, 0.996);\n\n  vec3 lightCol = mix(l0, l1, smoothstep(0.00, 0.35, tone));\n  lightCol = mix(lightCol, l2, smoothstep(0.30, 0.68, tone));\n  lightCol = mix(lightCol, l3, smoothstep(0.62, 1.00, tone));\n  lightCol -= vec3(0.025, 0.035, 0.050) * (1.0 - vein) * 0.35;\n\n  return mix(darkCol, lightCol, lightMix);\n}\n\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / u_resolution.xy;\n  float aspect = u_resolution.x / max(u_resolution.y, 1.0);\n\n  // Foreground: 12 equal-width vertical fluted glass panels (長虹玻璃)\n  const float FLUTES = 12.0;\n  float gx = uv.x * FLUTES;\n  float fluteIdx = floor(gx);\n  float fx = fract(gx);\n\n  // Independent horizontal UV sampling offset per flute for realistic refraction displacement\n  float centered = fx - 0.5;\n  float cylinderLens = sin(centered * 3.14159265) * 0.042 + centered * 0.022;\n  float fluteStep = (hash11(fluteIdx * 1.73 + 5.19) - 0.5) * 0.056;\n  float altPhase = (mod(fluteIdx, 2.0) - 0.5) * 0.014;\n  float offsetX = cylinderLens + fluteStep + altPhase;\n\n  // Subtle optical vertical shift along curved glass center\n  float offsetY = (cos(centered * 3.14159265) - 0.5) * 0.008;\n\n  // Sample underlying fluid through refracted glass UV (plus slight optical dispersion)\n  vec2 sampleUv = vec2(uv.x + offsetX, uv.y + offsetY);\n  vec3 colCenter = sampleFluid(sampleUv, aspect, u_time, u_lightMix);\n  vec3 colWarm = sampleFluid(sampleUv + vec2(0.0028, 0.0), aspect, u_time, u_lightMix);\n  vec3 colCool = sampleFluid(sampleUv - vec2(0.0028, 0.0), aspect, u_time, u_lightMix);\n\n  vec3 col = vec3(\n    mix(colCenter.r, colWarm.r, 0.32),\n    colCenter.g,\n    mix(colCenter.b, colCool.b, 0.35)\n  );\n\n  // Restrained curved-glass internal tonal gradient\n  float diagLight = clamp(uv.x * 0.52 + uv.y * 0.55, 0.0, 1.0);\n  float fluteGradient = (fx - 0.5) * 0.085 + (pow(1.0 - abs(centered) * 2.0, 1.6) - 0.45) * 0.026;\n  float shadeStrength = mix(1.0, 0.45, u_lightMix);\n  col += vec3(0.68, 0.84, 1.0) * fluteGradient * (0.45 + 0.55 * diagLight) * shadeStrength;\n\n  // Subtle dark groove at the left seam of each flute\n  float seamShadow = smoothstep(0.055, 0.0, fx) * 0.22 * mix(1.0, 0.38, u_lightMix);\n  col *= (1.0 - seamShadow);\n\n  // Fine specular edge highlight along the right lit ridge of each flute\n  float fineHighlight = smoothstep(0.925, 0.986, fx) * (1.0 - smoothstep(0.986, 1.0, fx));\n  float softRim = smoothstep(0.80, 0.97, fx) * 0.045;\n  vec3 specularTint = mix(vec3(0.76, 0.89, 1.0), vec3(1.0, 1.0, 1.0), u_lightMix);\n  float specIntensity = mix(0.20, 0.45, u_lightMix) * (0.35 + 0.65 * diagLight);\n  col += specularTint * (fineHighlight * specIntensity + softRim * (0.4 + 0.6 * diagLight));\n\n  // Fixed readability scrims:\n  // 1) Top-left Logo protection zone (uv.x ~ 0, uv.y ~ 1)\n  vec2 tlVec = vec2(uv.x * 1.18, (1.0 - uv.y) * 1.95);\n  float topLeftScrim = exp(-dot(tlVec, tlVec) * 4.4);\n\n  // 2) Bottom copy & lower viewport readability zone (uv.y ~ 0)\n  float bottomScrim = smoothstep(0.48, 0.0, uv.y);\n  bottomScrim = bottomScrim * bottomScrim;\n\n  // 3) Gentle left-edge editorial anchor so hero text stays effortlessly legible\n  float leftScrim = smoothstep(0.68, 0.0, uv.x) * smoothstep(0.88, 0.05, uv.y) * 0.28;\n\n  // Apply fixed darkening in Dark Mode (and gentle contrast stabilization in Light Mode)\n  float darkScrimMask = clamp(topLeftScrim * 0.62 + bottomScrim * 0.60 + leftScrim, 0.0, 0.78);\n  vec3 darkProtected = mix(col, vec3(0.022, 0.032, 0.058), darkScrimMask);\n\n  float lightScrimMask = clamp(topLeftScrim * 0.32 + bottomScrim * 0.28, 0.0, 0.42);\n  vec3 lightProtected = mix(col, vec3(0.955, 0.970, 0.990), lightScrimMask);\n\n  col = mix(darkProtected, lightProtected, u_lightMix);\n\n  // Micro dithering to prevent 8-bit color banding\n  float dither = (hash21(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;\n  col = clamp(col + dither, 0.0, 1.0);\n\n  gl_FragColor = vec4(col, 1.0);\n}\n";
+      var fsSource = "\nprecision highp float;\n\nuniform vec2 u_resolution;\nuniform float u_time;\nuniform float u_lightMix;\n\nfloat hash11(float p) {\n  p = fract(p * 0.1031);\n  p *= p + 33.33;\n  p *= p + p;\n  return fract(p);\n}\n\nfloat hash21(vec2 p) {\n  p = fract(p * vec2(123.34, 456.21));\n  p += dot(p, p + 45.32);\n  return fract(p.x * p.y);\n}\n\nfloat valueNoise(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  float a = hash21(i);\n  float b = hash21(i + vec2(1.0, 0.0));\n  float c = hash21(i + vec2(0.0, 1.0));\n  float d = hash21(i + vec2(1.0, 1.0));\n  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);\n}\n\n// 3-octave FBM with rotated octaves for smooth, natural organic turbulence\nfloat fbm3(vec2 p) {\n  float value = 0.0;\n  float amp = 0.54;\n  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);\n  for (int i = 0; i < 3; i++) {\n    value += amp * valueNoise(p);\n    p = rot * p * 2.03 + vec2(17.13, 31.71);\n    amp *= 0.5;\n  }\n  return value;\n}\n\n// Evaluate underlying two-stage domain-warped fluid color at a given UV\nvec3 sampleFluid(vec2 uv, float aspect, float t, float lightMix) {\n  // Continuous monotonic drift with incommensurate irrational vectors (no short-cycle ping-pong)\n  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5) * 1.65;\n\n  vec2 driftQ1 = vec2(0.052, 0.031) * t;\n  vec2 driftQ2 = vec2(-0.037, 0.061) * t;\n  vec2 driftR1 = vec2(0.029, -0.047) * t;\n  vec2 driftR2 = vec2(-0.043, -0.023) * t;\n\n  // Stage 1 domain warping\n  vec2 q = vec2(\n    fbm3(p + driftQ1 + vec2(1.4, 4.9)),\n    fbm3(p + driftQ2 + vec2(8.3, 2.6))\n  );\n\n  // Stage 2 domain warping\n  vec2 r = vec2(\n    fbm3(p + 2.25 * q + driftR1 + vec2(3.7, 9.2)),\n    fbm3(p + 2.25 * q + driftR2 + vec2(6.1, 1.9))\n  );\n\n  float f = fbm3(p + 2.05 * r + vec2(0.021, 0.017) * t);\n\n  // Directional luminance: Top-Right Bright (uv -> 1,1), Bottom-Left Dark (uv -> 0,0)\n  float diag = clamp(uv.x * 0.54 + uv.y * 0.58 - 0.06, 0.0, 1.0);\n  float topRightGlow = smoothstep(0.18, 1.08, uv.x * 0.62 + uv.y * 0.68);\n\n  // Combine organic warp density with top-right-to-bottom-left lighting gradient\n  float tone = clamp(\n    diag * 0.62 +\n    f * 0.34 +\n    (r.x - 0.5) * 0.20 +\n    (q.y - 0.5) * 0.10 +\n    topRightGlow * 0.14 - 0.08,\n    0.0,\n    1.0\n  );\n\n  // Curated Dark Palette: Obsidian Glacier (Deep Indigo -> Cobalt -> Glacier Blue -> Ice Pearl)\n  vec3 d0 = vec3(0.020, 0.031, 0.062);\n  vec3 d1 = vec3(0.047, 0.094, 0.196);\n  vec3 d2 = vec3(0.102, 0.255, 0.490);\n  vec3 d3 = vec3(0.285, 0.565, 0.835);\n  vec3 d4 = vec3(0.810, 0.910, 0.992);\n\n  vec3 darkCol = mix(d0, d1, smoothstep(0.00, 0.28, tone));\n  darkCol = mix(darkCol, d2, smoothstep(0.24, 0.58, tone));\n  darkCol = mix(darkCol, d3, smoothstep(0.52, 0.82, tone));\n  darkCol = mix(darkCol, d4, smoothstep(0.76, 1.00, tone) * (0.45 + 0.55 * topRightGlow));\n\n  // Subtle secondary iridescent slate-indigo swirl variation\n  float vein = smoothstep(0.35, 0.85, r.y) * smoothstep(0.15, 0.90, diag);\n  darkCol += vec3(0.035, 0.075, 0.145) * vein * 0.55;\n\n  // Harmonized Light Palette (when user switches to Light Mode): Frost Slate -> Pearl White\n  vec3 l0 = vec3(0.735, 0.792, 0.875);\n  vec3 l1 = vec3(0.815, 0.865, 0.935);\n  vec3 l2 = vec3(0.885, 0.925, 0.972);\n  vec3 l3 = vec3(0.955, 0.976, 0.996);\n\n  vec3 lightCol = mix(l0, l1, smoothstep(0.00, 0.35, tone));\n  lightCol = mix(lightCol, l2, smoothstep(0.30, 0.68, tone));\n  lightCol = mix(lightCol, l3, smoothstep(0.62, 1.00, tone));\n  lightCol -= vec3(0.025, 0.035, 0.050) * (1.0 - vein) * 0.35;\n\n  return mix(darkCol, lightCol, lightMix);\n}\n\n// Organic liquid-glass heightfield: multi-scale warped swells & irregular flowing curves (no straight lines)\nfloat liquidGlassHeight(vec2 p, float t, out float causticPhaseA, out float causticPhaseB) {\n  vec2 d1 = vec2(0.036, -0.024) * t;\n  vec2 d2 = vec2(-0.027, 0.041) * t;\n  vec2 d3 = vec2(0.019, 0.031) * t;\n\n  // First organic warp bends space into irregular sweeping contours\n  vec2 w = vec2(\n    fbm3(p * 0.78 + d1 + vec2(2.1, 6.4)),\n    fbm3(p * 0.78 + d2 + vec2(7.8, 1.3))\n  );\n\n  // Broad molten-glass undulations\n  float swell = fbm3(p * 1.05 + w * 1.65 + d3 + vec2(4.5, 3.2));\n\n  // Two non-orthogonal, heavily domain-warped phase fields for organic curved glass folds\n  causticPhaseA = dot(p, vec2(2.15, -1.45)) + w.x * 5.2 + swell * 3.9 + t * 0.12;\n  causticPhaseB = dot(p, vec2(-1.35, 2.30)) + w.y * 4.8 - swell * 3.1 - t * 0.095;\n\n  float foldA = sin(causticPhaseA) * 0.5 + 0.5;\n  float foldB = cos(causticPhaseB) * 0.5 + 0.5;\n\n  // Combine smooth glass swells with irregular curved ripples\n  return swell * 0.56 + foldA * 0.25 + foldB * 0.19;\n}\n\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / u_resolution.xy;\n  float aspect = u_resolution.x / max(u_resolution.y, 1.0);\n  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5) * 1.45;\n\n  // Evaluate organic liquid-glass surface & finite-difference gradient for 3D normal\n  float phaseA, phaseB;\n  float dummyA, dummyB;\n  float eps = 0.018;\n  float hC = liquidGlassHeight(p, u_time, phaseA, phaseB);\n  float hX = liquidGlassHeight(p + vec2(eps, 0.0), u_time, dummyA, dummyB);\n  float hY = liquidGlassHeight(p + vec2(0.0, eps), u_time, dummyA, dummyB);\n\n  vec2 grad = vec2(hX - hC, hY - hC) / eps;\n  vec3 N = normalize(vec3(-grad.x * 0.42, -grad.y * 0.42, 1.0));\n\n  // Curved optical refraction through molten liquid glass + subtle chromatic dispersion on steeper curves\n  vec2 refractUv = uv + N.xy * 0.088;\n  vec2 dispersion = N.xy * 0.011;\n\n  vec3 colCenter = sampleFluid(refractUv, aspect, u_time, u_lightMix);\n  vec3 colShift = sampleFluid(refractUv + dispersion, aspect, u_time, u_lightMix);\n\n  vec3 col = vec3(\n    mix(colCenter.r, colShift.r, 0.42),\n    colCenter.g,\n    mix(colCenter.b, colCenter.b * 0.88 + colShift.b * 0.16, 0.48)\n  );\n\n  // Directional top-right lighting (uv -> 1,1 bright; uv -> 0,0 calm & deep)\n  float diagLight = clamp(uv.x * 0.54 + uv.y * 0.56, 0.0, 1.0);\n  vec3 L = normalize(vec3(0.56, 0.70, 0.58));\n  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));\n\n  // Dimensional thick-glass internal shading (lit swells vs. cool shaded troughs)\n  float ndotl = dot(N, L);\n  float glassShade = (ndotl - 0.52) * 0.24 * mix(1.0, 0.42, u_lightMix);\n  col += vec3(0.55, 0.78, 1.0) * glassShade * (0.38 + 0.62 * diagLight);\n\n  // Cool depth absorption inside steeper liquid-glass troughs\n  float troughDepth = smoothstep(0.62, 0.25, hC) * (1.0 - max(ndotl, 0.0)) * 0.18 * mix(1.0, 0.25, u_lightMix);\n  col *= (1.0 - troughDepth);\n\n  // Organic curved specular light ribbons catching the top-right key light\n  float ndoth = clamp(dot(N, H), 0.0, 1.0);\n  float specTight = pow(ndoth, 46.0);\n  float specMedium = pow(ndoth, 12.0);\n  float fresnel = pow(clamp(1.0 - N.z, 0.0, 1.0), 2.1);\n\n  // Delicate irregular caustic light curves (masked organically so curves taper naturally rather than repeating)\n  float causticMaskA = smoothstep(0.30, 0.76, hC);\n  float causticMaskB = smoothstep(0.24, 0.72, 1.0 - hC);\n  float ribbonA = pow(clamp(1.0 - smoothstep(0.0, 0.36, abs(sin(phaseA))), 0.0, 1.0), 2.6) * causticMaskA;\n  float ribbonB = pow(clamp(1.0 - smoothstep(0.0, 0.42, abs(cos(phaseB))), 0.0, 1.0), 3.0) * causticMaskB;\n  float curvedCaustics = (ribbonA * 0.65 + ribbonB * 0.45) * (0.35 + 0.65 * fresnel);\n\n  // Subtle icy-cyan & pearl specular tint\n  vec3 specTint = mix(vec3(0.74, 0.90, 1.0), vec3(1.0, 1.0, 1.0), u_lightMix);\n  vec3 causticTint = mix(vec3(0.52, 0.82, 1.0), vec3(0.92, 0.97, 1.0), u_lightMix);\n\n  float lightEnvelope = 0.30 + 0.70 * diagLight;\n  float specScale = mix(1.0, 0.72, u_lightMix);\n\n  col += specTint * (specTight * 0.34 + specMedium * 0.09 + fresnel * 0.14) * lightEnvelope * specScale;\n  col += causticTint * curvedCaustics * mix(0.28, 0.34, u_lightMix) * lightEnvelope;\n\n  // Fixed readability scrims:\n  // 1) Top-left Logo protection zone (uv.x ~ 0, uv.y ~ 1)\n  vec2 tlVec = vec2(uv.x * 1.18, (1.0 - uv.y) * 1.95);\n  float topLeftScrim = exp(-dot(tlVec, tlVec) * 4.4);\n\n  // 2) Bottom copy & lower viewport readability zone (uv.y ~ 0)\n  float bottomScrim = smoothstep(0.48, 0.0, uv.y);\n  bottomScrim = bottomScrim * bottomScrim;\n\n  // 3) Gentle left-edge editorial anchor so hero text stays effortlessly legible\n  float leftScrim = smoothstep(0.68, 0.0, uv.x) * smoothstep(0.88, 0.05, uv.y) * 0.28;\n\n  // Apply fixed darkening in Dark Mode (and gentle contrast stabilization in Light Mode)\n  float darkScrimMask = clamp(topLeftScrim * 0.62 + bottomScrim * 0.60 + leftScrim, 0.0, 0.78);\n  vec3 darkProtected = mix(col, vec3(0.022, 0.032, 0.058), darkScrimMask);\n\n  float lightScrimMask = clamp(topLeftScrim * 0.32 + bottomScrim * 0.28, 0.0, 0.42);\n  vec3 lightProtected = mix(col, vec3(0.955, 0.970, 0.990), lightScrimMask);\n\n  col = mix(darkProtected, lightProtected, u_lightMix);\n\n  // Micro dithering to prevent 8-bit color banding\n  float dither = (hash21(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;\n  col = clamp(col + dither, 0.0, 1.0);\n\n  gl_FragColor = vec4(col, 1.0);\n}\n";
 
       function compile(type, src) {
         var s = gl.createShader(type);
@@ -1139,9 +1441,17 @@
       var motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
       var reduced = motionMq.matches;
       var FRAME_MS = 1000 / 30;
-      var elapsed = 18.4;
+      var elapsed = reduced ? 18.4 : (18.4 + Math.random() * 48.0);
       var lastTs = 0;
       var rafId = 0;
+      var targetScroll = 0;
+      var currentScroll = 0;
+
+      function updateScroll() {
+        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        targetScroll = Math.min(1, Math.max(0, (window.scrollY || 0) / max));
+      }
+      updateScroll();
 
       function resize() {
         var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1155,8 +1465,13 @@
       }
 
       function render(t) {
+        if (!reduced) {
+          currentScroll += (targetScroll - currentScroll) * 0.08;
+        } else {
+          currentScroll = 0;
+        }
         gl.uniform2f(resLoc, canvas.width, canvas.height);
-        gl.uniform1f(timeLoc, t);
+        gl.uniform1f(timeLoc, t + currentScroll * 5.2);
         gl.uniform1f(lightLoc, 0.0);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
@@ -1182,7 +1497,8 @@
         }
       }
 
-      window.addEventListener('resize', function () { resize(); render(elapsed); });
+      window.addEventListener('resize', function () { updateScroll(); resize(); render(elapsed); });
+      window.addEventListener('scroll', updateScroll, { passive: true });
       motionMq.addEventListener('change', function (e) { reduced = e.matches; init(); });
       canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); cancelAnimationFrame(rafId); canvas.style.display = 'none'; });
       init();
