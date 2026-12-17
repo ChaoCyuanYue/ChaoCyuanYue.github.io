@@ -177,10 +177,15 @@
       font-weight: 600;
     }
 
-    /* Apple-inspired cursive "hello" + futuristic metallic opening curtain (plays once per page load / reload) */
+    /* Apple-inspired cursive "hello" / calligraphic "你好" + futuristic optical aperture warp-exit */
     @keyframes appleHelloDraw {
-      0% { stroke-dashoffset: 1000; opacity: 0.4; }
+      0% { stroke-dashoffset: 1000; opacity: 0.35; }
       12% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes zhStrokeDraw {
+      0% { stroke-dashoffset: 1000; opacity: 0.25; }
+      10% { opacity: 1; }
       100% { stroke-dashoffset: 0; opacity: 1; }
     }
     @keyframes curtainLineExpand {
@@ -204,11 +209,40 @@
       0% { background-position: 180% 50%; }
       100% { background-position: -60% 50%; }
     }
+    @keyframes promptBreath {
+      0%, 100% { opacity: 0.58; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+    @keyframes warpShockwave {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.28); }
+      65% { opacity: 0.55; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.1); }
+    }
+    @keyframes warpHorizonBlade {
+      0% { opacity: 0; transform: translateY(-50%) scaleX(0.08) scaleY(1); }
+      26% { opacity: 1; transform: translateY(-50%) scaleX(1.06) scaleY(2.2); }
+      68% { opacity: 0.85; transform: translateY(-50%) scaleX(1.25) scaleY(0.75); }
+      100% { opacity: 0; transform: translateY(-50%) scaleX(1.45) scaleY(0.2); }
+    }
+    @keyframes warpCoreFlash {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      28% { opacity: 0.55; transform: translate(-50%, -50%) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+    }
+    @keyframes warpContentThrough {
+      0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(1.22) translateY(-6px); filter: blur(12px); }
+    }
     .apple-hello-stroke,
     .apple-hello-glow {
       stroke-dasharray: 1000;
       stroke-dashoffset: 1000;
       animation: appleHelloDraw 1120ms cubic-bezier(0.37, 0, 0.22, 1) 80ms forwards;
+    }
+    .zh-hello-stroke {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: zhStrokeDraw var(--s-dur, 420ms) cubic-bezier(0.32, 0, 0.22, 1) var(--s-delay, 80ms) forwards;
     }
     .curtain-line-expand {
       transform-origin: center;
@@ -237,50 +271,152 @@
       animation: curtainTextRise 580ms cubic-bezier(0.16, 1, 0.3, 1) 980ms both;
     }
     .curtain-meta-fade {
-      animation: curtainFadeIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 1120ms both;
+      animation: curtainFadeIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms both;
     }
-    #opening-curtain {
-      transition: transform 720ms cubic-bezier(0.76, 0, 0.24, 1), opacity 720ms cubic-bezier(0.76, 0, 0.24, 1);
+    .curtain-prompt-reveal {
+      animation: curtainFadeIn 640ms cubic-bezier(0.22, 1, 0.36, 1) 1260ms both;
+    }
+    .curtain-prompt-breath {
+      animation: promptBreath 2.6s ease-in-out 1950ms infinite;
+    }
+    .curtain-shutter {
+      transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1) 100ms;
       will-change: transform;
     }
-    #opening-curtain.opening-curtain-lift {
-      transform: translateY(-100%);
-      opacity: 0.98;
+    #opening-curtain.is-exiting {
       pointer-events: none;
     }
+    #opening-curtain.is-exiting .curtain-shutter-top {
+      transform: translateY(-100%);
+    }
+    #opening-curtain.is-exiting .curtain-shutter-bottom {
+      transform: translateY(100%);
+    }
+    #opening-curtain.is-exiting .curtain-edge-glow {
+      opacity: 1 !important;
+    }
+    #opening-curtain.is-exiting #curtain-halo,
+    #opening-curtain.is-exiting #curtain-lang-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #opening-curtain.is-exiting #curtain-center {
+      animation: warpContentThrough 460ms cubic-bezier(0.32, 0, 0.18, 1) forwards;
+    }
+    #opening-curtain.is-exiting #curtain-warp-ring {
+      opacity: 1;
+      animation: warpShockwave 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #opening-curtain.is-exiting #curtain-warp-flash {
+      opacity: 1;
+      animation: warpCoreFlash 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #opening-curtain.is-exiting #curtain-warp-blade {
+      opacity: 1;
+      animation: warpHorizonBlade 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #opening-curtain.curtain-hidden {
+      display: none !important;
+    }
     #page-shell.page-shell-entering {
-      transform: scale(0.988) translateY(8px);
+      transform: scale(0.94);
+      opacity: 0.8;
+      filter: blur(3px);
     }
     #page-shell.page-shell-settling {
-      transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
-      transform: scale(1) translateY(0);
+      transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1) 150ms,
+        opacity 820ms cubic-bezier(0.16, 1, 0.3, 1) 150ms,
+        filter 820ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
+      transform: scale(1);
+      opacity: 1;
+      filter: blur(0px);
     }
     @media (prefers-reduced-motion: reduce) {
       #opening-curtain { display: none !important; }
-      #page-shell.page-shell-entering { transform: none !important; }
+      #page-shell.page-shell-entering { transform: none !important; opacity: 1 !important; filter: none !important; }
     }
   </style>
   <noscript><style>#opening-curtain { display: none !important; }</style></noscript>
 </head>
 <body class="text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white overflow-x-clip">
-  <!-- Apple First-Boot Style "hello" + Futuristic Metallic Opening Curtain (plays once per page load / reload; tap to skip) -->
+  <!-- Interactive Bilingual Apple-Style Welcome Portal ("你好" / "hello") with Futuristic Split-Shutter Warp Exit -->
   <div
     id="opening-curtain"
-    aria-hidden="true"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center px-5 sm:px-6 select-none cursor-pointer bg-[#040812] text-white overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="歡迎畫面，點擊或按任意鍵進入 / Welcome screen, click or press any key to continue"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center px-5 sm:px-6 select-none cursor-pointer text-white overflow-hidden"
   >
+    <!-- Upper Split Optical Shutter -->
+    <div aria-hidden="true" class="curtain-shutter curtain-shutter-top absolute inset-x-0 top-0 h-1/2 bg-[#040812] overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(rgba(186, 230, 253, 0.55) 1px, transparent 1px); background-size: 36px 36px;"></div>
+      <div class="curtain-edge-glow absolute inset-x-0 bottom-0 h-px opacity-0 transition-opacity duration-300 bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_20px_rgba(56,189,248,0.9)]"></div>
+    </div>
+
+    <!-- Lower Split Optical Shutter -->
+    <div aria-hidden="true" class="curtain-shutter curtain-shutter-bottom absolute inset-x-0 bottom-0 h-1/2 bg-[#040812] overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.06]" style="background-image: radial-gradient(rgba(186, 230, 253, 0.55) 1px, transparent 1px); background-size: 36px 36px;"></div>
+      <div class="curtain-edge-glow absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_20px_rgba(56,189,248,0.9)]"></div>
+    </div>
+
+    <!-- Ambient Liquid-Glass Halo -->
     <div
-      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[220px] sm:w-[520px] sm:h-[320px] rounded-full blur-3xl"
+      id="curtain-halo"
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[240px] sm:w-[540px] sm:h-[340px] rounded-full blur-3xl transition-opacity duration-500"
       style="background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.14) 52%, transparent 74%);"
     ></div>
-    <div
-      class="pointer-events-none absolute inset-0 opacity-[0.06]"
-      style="background-image: radial-gradient(rgba(186, 230, 253, 0.55) 1px, transparent 1px); background-size: 36px 36px; -webkit-mask-image: radial-gradient(circle at center, black 15%, transparent 72%); mask-image: radial-gradient(circle at center, black 15%, transparent 72%);"
-    ></div>
 
-    <div class="relative z-10 w-full max-w-lg flex flex-col items-center text-center">
-      <!-- Apple-style handwritten cursive "hello" stroke reveal -->
-      <div class="w-[215px] sm:w-[290px] mb-3 sm:mb-4">
+    <!-- Futuristic Optical Aperture Warp FX Layers -->
+    <div id="curtain-warp-ring" aria-hidden="true" class="pointer-events-none opacity-0 absolute top-1/2 left-1/2 z-20 w-44 h-44 sm:w-56 sm:h-56 rounded-full border-2 border-sky-300/85 shadow-[0_0_55px_rgba(56,189,248,0.65),inset_0_0_35px_rgba(125,211,252,0.35)]"></div>
+    <div id="curtain-warp-flash" aria-hidden="true" class="pointer-events-none opacity-0 absolute top-1/2 left-1/2 z-20 w-72 h-72 rounded-full blur-3xl bg-gradient-to-r from-blue-500/40 via-sky-300/60 to-cyan-200/40"></div>
+    <div id="curtain-warp-blade" aria-hidden="true" class="pointer-events-none opacity-0 absolute inset-x-0 top-1/2 z-30 h-[2px] bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_28px_4px_rgba(56,189,248,0.9)]"></div>
+
+    <!-- Top-Right Quick Language Switcher on Welcome Portal -->
+    <button
+      id="curtain-lang-btn"
+      type="button"
+      onclick="event.stopPropagation(); window.toggleLang && window.toggleLang();"
+      class="fixed top-5 right-5 sm:top-7 sm:right-8 z-30 px-3 py-2 min-h-[40px] rounded-xl border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] text-xs font-semibold text-slate-100 flex items-center gap-1.5 backdrop-blur-xl transition-all duration-300 cursor-pointer"
+      title="Switch Language / 切換語言"
+    >
+      <svg class="w-3.5 h-3.5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="lang-zh">English</span>
+      <span class="lang-en">繁體中文</span>
+    </button>
+
+    <!-- Centered Greeting + Sculpted Identity Plate -->
+    <div id="curtain-center" class="relative z-20 w-full max-w-lg flex flex-col items-center text-center">
+      <!-- Chinese Continuous Cursive (行書連筆) "你好" Stroke Animation -->
+      <div class="lang-zh w-[210px] sm:w-[275px] mb-3 sm:mb-4">
+        <svg viewBox="0 0 288 120" fill="none" class="w-full h-auto overflow-visible" role="presentation">
+          <defs>
+            <linearGradient id="zhHelloStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="50%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+            <filter id="zhHelloOpticalGlow" x="-20%" y="-25%" width="140%" height="150%">
+              <feGaussianBlur stdDeviation="4.4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path d="M 62 20 C 55 37, 44 53, 32 66 C 38 60, 47 54, 51 52 C 51 68, 50 86, 52 100 C 53 96, 57 90, 62 84" pathLength="1000" stroke="rgba(56, 189, 248, 0.45)" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#zhHelloOpticalGlow)" style="--s-delay: 60ms; --s-dur: 300ms" class="zh-hello-stroke" />
+          <path d="M 85 18 C 80 31, 74 42, 66 50 C 72 41, 78 36, 86 35 C 97 34, 109 32, 117 34 C 120 35, 116 42, 108 49 C 101 44, 96 42, 95 46 C 95 63, 95 82, 94 96 C 93 103, 85 103, 77 92 C 72 84, 68 75, 64 82 C 62 87, 70 86, 83 79 C 97 71, 107 66, 114 72 C 120 77, 124 84, 128 89" pathLength="1000" stroke="rgba(56, 189, 248, 0.45)" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#zhHelloOpticalGlow)" style="--s-delay: 320ms; --s-dur: 480ms" class="zh-hello-stroke" />
+          <path d="M 168 20 C 163 39, 157 57, 151 70 C 160 76, 170 83, 178 91 C 183 80, 184 56, 180 42 C 175 63, 164 85, 147 100" pathLength="1000" stroke="rgba(56, 189, 248, 0.45)" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#zhHelloOpticalGlow)" style="--s-delay: 750ms; --s-dur: 320ms" class="zh-hello-stroke" />
+          <path d="M 142 56 C 156 53, 172 49, 185 45 C 192 42, 195 31, 196 26 C 207 24, 219 23, 227 24 C 230 25, 226 32, 211 45 C 216 61, 216 81, 213 96 C 212 103, 204 103, 196 94 C 188 84, 186 67, 190 61 C 204 59, 224 58, 240 57 C 248 56, 255 52, 262 46" pathLength="1000" stroke="rgba(56, 189, 248, 0.45)" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#zhHelloOpticalGlow)" style="--s-delay: 1020ms; --s-dur: 520ms" class="zh-hello-stroke" />
+          <path d="M 62 20 C 55 37, 44 53, 32 66 C 38 60, 47 54, 51 52 C 51 68, 50 86, 52 100 C 53 96, 57 90, 62 84" pathLength="1000" stroke="url(#zhHelloStrokeGrad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" style="--s-delay: 60ms; --s-dur: 300ms" class="zh-hello-stroke" />
+          <path d="M 85 18 C 80 31, 74 42, 66 50 C 72 41, 78 36, 86 35 C 97 34, 109 32, 117 34 C 120 35, 116 42, 108 49 C 101 44, 96 42, 95 46 C 95 63, 95 82, 94 96 C 93 103, 85 103, 77 92 C 72 84, 68 75, 64 82 C 62 87, 70 86, 83 79 C 97 71, 107 66, 114 72 C 120 77, 124 84, 128 89" pathLength="1000" stroke="url(#zhHelloStrokeGrad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" style="--s-delay: 320ms; --s-dur: 480ms" class="zh-hello-stroke" />
+          <path d="M 168 20 C 163 39, 157 57, 151 70 C 160 76, 170 83, 178 91 C 183 80, 184 56, 180 42 C 175 63, 164 85, 147 100" pathLength="1000" stroke="url(#zhHelloStrokeGrad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" style="--s-delay: 750ms; --s-dur: 320ms" class="zh-hello-stroke" />
+          <path d="M 142 56 C 156 53, 172 49, 185 45 C 192 42, 195 31, 196 26 C 207 24, 219 23, 227 24 C 230 25, 226 32, 211 45 C 216 61, 216 81, 213 96 C 212 103, 204 103, 196 94 C 188 84, 186 67, 190 61 C 204 59, 224 58, 240 57 C 248 56, 255 52, 262 46" pathLength="1000" stroke="url(#zhHelloStrokeGrad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" style="--s-delay: 1020ms; --s-dur: 520ms" class="zh-hello-stroke" />
+        </svg>
+      </div>
+
+      <!-- English Apple Cursive "hello" Stroke Animation -->
+      <div class="lang-en w-[215px] sm:w-[290px] mb-3 sm:mb-4">
         <svg viewBox="0 0 360 112" fill="none" class="w-full h-auto overflow-visible" role="presentation">
           <defs>
             <linearGradient id="helloStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -323,36 +459,40 @@
         <div class="curtain-line-expand w-full h-full bg-gradient-to-r from-transparent via-sky-300/80 to-transparent"></div>
       </div>
 
-      <!-- Futuristic Sculpted Identity Plate with Precision Corner Reticles -->
+      <!-- Futuristic Sculpted Identity Plate (clean 岳朝泉 only, no duplicate (Brady)) -->
       <div class="relative px-7 sm:px-10 py-3 sm:py-3.5">
         <span class="curtain-meta-fade pointer-events-none absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-sky-300/45"></span>
         <span class="curtain-meta-fade pointer-events-none absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-sky-300/45"></span>
         <span class="curtain-meta-fade pointer-events-none absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-sky-300/45"></span>
         <span class="curtain-meta-fade pointer-events-none absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-sky-300/45"></span>
         <div class="overflow-hidden py-0.5">
-          <p class="lang-zh curtain-tech-name text-3xl sm:text-5xl font-black tracking-[0.28em] pl-[0.28em] leading-tight">
-            岳朝泉 (Brady)
+          <p class="lang-zh curtain-tech-name text-3xl sm:text-5xl font-black tracking-[0.30em] pl-[0.30em] leading-tight whitespace-nowrap">
+            岳朝泉
           </p>
-          <p class="lang-en curtain-tech-name text-2xl sm:text-4xl font-bold tracking-[0.16em] pl-[0.16em] uppercase leading-tight">
+          <p class="lang-en curtain-tech-name text-2xl sm:text-4xl font-bold tracking-[0.16em] pl-[0.16em] uppercase leading-tight whitespace-nowrap">
             Chao-Cyuan Yue
           </p>
         </div>
       </div>
 
       <div class="overflow-hidden mt-3">
-        <p class="curtain-sub-rise text-[11px] sm:text-xs font-medium tracking-[0.30em] pl-[0.30em] uppercase text-sky-200/80">
+        <p class="curtain-sub-rise text-[11px] sm:text-xs font-medium tracking-[0.28em] pl-[0.28em] uppercase text-sky-200/80">
           <span class="lang-zh">CHAO-CYUAN YUE · BRADY</span>
           <span class="lang-en">BRADY · 岳 朝 泉</span>
         </p>
       </div>
-      <p class="curtain-meta-fade mt-4 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-slate-400/90">
+      <p class="curtain-meta-fade mt-3.5 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-slate-400/90">
         PPM · YueReadsAI · Tech Community
       </p>
+
+      <!-- Bilingual Interactive Continue Prompt -->
+      <div class="curtain-prompt-reveal mt-10 sm:mt-12">
+        <div class="curtain-prompt-breath inline-flex flex-col items-center gap-1.5 px-5 py-2.5 rounded-2xl border border-sky-300/20 bg-sky-400/[0.06] text-sky-100/90 backdrop-blur-md">
+          <span class="text-xs sm:text-sm font-medium tracking-[0.14em]">點擊畫面或按任意鍵進入</span>
+          <span class="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] uppercase text-sky-300/75">Click anywhere or press any key to continue</span>
+        </div>
+      </div>
     </div>
-    <div
-      class="pointer-events-none absolute inset-x-0 bottom-0 h-px"
-      style="background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55), transparent);"
-    ></div>
   </div>
 
   <!-- Fixed WebGL 3-Octave FBM Fluid + Organic Liquid Glass Caustic Backdrop (Fallback: #070b14) -->
@@ -1463,6 +1603,7 @@
       window.toggleLang = function () {
         var current = document.documentElement.getAttribute('data-lang') || 'zh';
         applyLang(current === 'zh' ? 'en' : 'zh');
+        if (window.replayOpeningCurtain) window.replayOpeningCurtain();
       };
 
       // Mobile Navigation Drawer Controls
@@ -1486,39 +1627,72 @@
         setMobileMenu(false);
       };
 
-      // Luxury Opening Curtain Lifecycle (plays once on initial visit / page reload; tap to skip)
+      // Interactive Bilingual Welcome Portal (holds until click or any key; replays on ZH/EN switch)
       (function initOpeningCurtain() {
         var curtain = document.getElementById('opening-curtain');
         var shell = document.getElementById('page-shell');
         if (!curtain) return;
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduced) {
-          if (curtain.parentNode) curtain.parentNode.removeChild(curtain);
+          curtain.classList.add('curtain-hidden');
           return;
         }
-        if (shell) shell.classList.add('page-shell-entering');
-        var lifted = false;
-        var liftTimer = null;
+
+        var ignoredKeys = { Shift: 1, Control: 1, Alt: 1, Meta: 1, CapsLock: 1, Tab: 1, NumLock: 1, ScrollLock: 1 };
+        var isWaiting = false;
         var doneTimer = null;
 
-        function startLift() {
-          if (lifted) return;
-          lifted = true;
-          if (liftTimer) clearTimeout(liftTimer);
-          curtain.classList.add('opening-curtain-lift');
+        function lockAndShow(resetAnimations) {
+          if (doneTimer) { clearTimeout(doneTimer); doneTimer = null; }
+          isWaiting = true;
+          curtain.classList.remove('curtain-hidden', 'is-exiting');
+          if (resetAnimations) {
+            var center = document.getElementById('curtain-center');
+            if (center && center.parentNode) {
+              var clone = center.cloneNode(true);
+              center.parentNode.replaceChild(clone, center);
+            }
+          }
+          document.body.style.overflow = 'hidden';
+          if (shell) {
+            shell.classList.remove('page-shell-settling');
+            shell.classList.add('page-shell-entering');
+          }
+        }
+
+        function triggerWarpExit() {
+          if (!isWaiting) return;
+          isWaiting = false;
+          document.body.style.overflow = '';
+          curtain.classList.add('is-exiting');
           if (shell) {
             shell.classList.remove('page-shell-entering');
             shell.classList.add('page-shell-settling');
           }
           doneTimer = setTimeout(function () {
-            if (curtain && curtain.parentNode) curtain.parentNode.removeChild(curtain);
+            curtain.classList.add('curtain-hidden');
+            curtain.classList.remove('is-exiting');
             if (shell) shell.classList.remove('page-shell-settling');
             revealVisibleNow();
-          }, 720);
+          }, 920);
         }
 
-        curtain.addEventListener('click', startLift);
-        liftTimer = setTimeout(startLift, 1720);
+        curtain.addEventListener('click', triggerWarpExit);
+        window.addEventListener('keydown', function (e) {
+          if (!isWaiting) return;
+          if (ignoredKeys[e.key] || e.metaKey || e.ctrlKey || e.altKey) return;
+          if (e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'PageDown') {
+            e.preventDefault();
+          }
+          triggerWarpExit();
+        });
+
+        window.replayOpeningCurtain = function () {
+          if (window.closeMobileMenu) window.closeMobileMenu();
+          lockAndShow(true);
+        };
+
+        lockAndShow(false);
       })();
 
       // Interactive Project Category Filter Tabs (composes safely with .lang-zh / .lang-en)
