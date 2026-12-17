@@ -94,7 +94,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -176,24 +176,202 @@
       color: #020617 !important;
       font-weight: 600;
     }
+
+    /* Apple-inspired cursive "hello" + futuristic metallic opening curtain (plays once per page load / reload) */
+    @keyframes appleHelloDraw {
+      0% { stroke-dashoffset: 1000; opacity: 0.4; }
+      12% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes curtainLineExpand {
+      0% { transform: scaleX(0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0.85; }
+    }
+    @keyframes curtainTechReveal {
+      0% { opacity: 0; transform: translateY(105%) scale(0.96); filter: blur(8px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+    }
+    @keyframes curtainTextRise {
+      0% { transform: translateY(108%); opacity: 0; }
+      100% { transform: translateY(0%); opacity: 1; }
+    }
+    @keyframes curtainFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes futuristicTextSheen {
+      0% { background-position: 180% 50%; }
+      100% { background-position: -60% 50%; }
+    }
+    .apple-hello-stroke,
+    .apple-hello-glow {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: appleHelloDraw 1120ms cubic-bezier(0.37, 0, 0.22, 1) 80ms forwards;
+    }
+    .curtain-line-expand {
+      transform-origin: center;
+      animation: curtainLineExpand 680ms cubic-bezier(0.22, 1, 0.36, 1) 760ms both;
+    }
+    .curtain-tech-name {
+      font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      background-image: linear-gradient(
+        105deg,
+        rgba(226, 242, 255, 0.92) 0%,
+        rgba(255, 255, 255, 1) 34%,
+        rgba(125, 211, 252, 1) 48%,
+        rgba(255, 255, 255, 1) 58%,
+        rgba(186, 230, 253, 0.88) 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation:
+        curtainTechReveal 680ms cubic-bezier(0.16, 1, 0.3, 1) 820ms both,
+        futuristicTextSheen 1200ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms both;
+    }
+    .curtain-sub-rise {
+      font-family: 'Space Grotesk', 'JetBrains Mono', sans-serif;
+      animation: curtainTextRise 580ms cubic-bezier(0.16, 1, 0.3, 1) 980ms both;
+    }
+    .curtain-meta-fade {
+      animation: curtainFadeIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 1120ms both;
+    }
+    #opening-curtain {
+      transition: transform 720ms cubic-bezier(0.76, 0, 0.24, 1), opacity 720ms cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+    }
+    #opening-curtain.opening-curtain-lift {
+      transform: translateY(-100%);
+      opacity: 0.98;
+      pointer-events: none;
+    }
+    #page-shell.page-shell-entering {
+      transform: scale(0.988) translateY(8px);
+    }
+    #page-shell.page-shell-settling {
+      transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(1) translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #opening-curtain { display: none !important; }
+      #page-shell.page-shell-entering { transform: none !important; }
+    }
   </style>
+  <noscript><style>#opening-curtain { display: none !important; }</style></noscript>
 </head>
-<body class="text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white">
+<body class="text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white overflow-x-clip">
+  <!-- Apple First-Boot Style "hello" + Futuristic Metallic Opening Curtain (plays once per page load / reload; tap to skip) -->
+  <div
+    id="opening-curtain"
+    aria-hidden="true"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center px-5 sm:px-6 select-none cursor-pointer bg-[#040812] text-white overflow-hidden"
+  >
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[220px] sm:w-[520px] sm:h-[320px] rounded-full blur-3xl"
+      style="background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.14) 52%, transparent 74%);"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.06]"
+      style="background-image: radial-gradient(rgba(186, 230, 253, 0.55) 1px, transparent 1px); background-size: 36px 36px; -webkit-mask-image: radial-gradient(circle at center, black 15%, transparent 72%); mask-image: radial-gradient(circle at center, black 15%, transparent 72%);"
+    ></div>
+
+    <div class="relative z-10 w-full max-w-lg flex flex-col items-center text-center">
+      <!-- Apple-style handwritten cursive "hello" stroke reveal -->
+      <div class="w-[215px] sm:w-[290px] mb-3 sm:mb-4">
+        <svg viewBox="0 0 360 112" fill="none" class="w-full h-auto overflow-visible" role="presentation">
+          <defs>
+            <linearGradient id="helloStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="48%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+            <filter id="helloOpticalGlow" x="-15%" y="-30%" width="130%" height="160%">
+              <feGaussianBlur stdDeviation="4.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path
+            d="M 24 64 C 40 52, 62 32, 65 20 C 67 13, 56 12, 52 21 C 46 35, 38 62, 33 88 C 39 70, 52 54, 65 54 C 75 54, 75 65, 71 78 C 69 85, 75 90, 86 86 C 102 80, 121 68, 123 58 C 125 51, 114 49, 106 56 C 97 64, 96 79, 107 86 C 118 92, 136 85, 152 70 C 167 55, 184 31, 186 20 C 187 13, 176 13, 172 22 C 165 37, 157 64, 155 80 C 154 89, 166 91, 180 81 C 196 68, 217 32, 219 20 C 220 13, 209 13, 205 22 C 198 37, 190 64, 188 80 C 187 89, 199 91, 214 82 C 225 75, 236 57, 252 54 C 266 51, 274 63, 269 76 C 264 88, 248 92, 238 84 C 230 77, 233 60, 247 55 C 260 50, 271 63, 284 65 C 298 67, 316 61, 334 48"
+            pathLength="1000"
+            stroke="rgba(56, 189, 248, 0.45)"
+            stroke-width="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            filter="url(#helloOpticalGlow)"
+            class="apple-hello-glow"
+          />
+          <path
+            d="M 24 64 C 40 52, 62 32, 65 20 C 67 13, 56 12, 52 21 C 46 35, 38 62, 33 88 C 39 70, 52 54, 65 54 C 75 54, 75 65, 71 78 C 69 85, 75 90, 86 86 C 102 80, 121 68, 123 58 C 125 51, 114 49, 106 56 C 97 64, 96 79, 107 86 C 118 92, 136 85, 152 70 C 167 55, 184 31, 186 20 C 187 13, 176 13, 172 22 C 165 37, 157 64, 155 80 C 154 89, 166 91, 180 81 C 196 68, 217 32, 219 20 C 220 13, 209 13, 205 22 C 198 37, 190 64, 188 80 C 187 89, 199 91, 214 82 C 225 75, 236 57, 252 54 C 266 51, 274 63, 269 76 C 264 88, 248 92, 238 84 C 230 77, 233 60, 247 55 C 260 50, 271 63, 284 65 C 298 67, 316 61, 334 48"
+            pathLength="1000"
+            stroke="url(#helloStrokeGrad)"
+            stroke-width="4.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="apple-hello-stroke"
+          />
+        </svg>
+      </div>
+
+      <!-- Center-expanding precision optical divider -->
+      <div class="w-36 sm:w-48 h-px mb-5 sm:mb-6 overflow-hidden">
+        <div class="curtain-line-expand w-full h-full bg-gradient-to-r from-transparent via-sky-300/80 to-transparent"></div>
+      </div>
+
+      <!-- Futuristic Sculpted Identity Plate with Precision Corner Reticles -->
+      <div class="relative px-7 sm:px-10 py-3 sm:py-3.5">
+        <span class="curtain-meta-fade pointer-events-none absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-sky-300/45"></span>
+        <span class="curtain-meta-fade pointer-events-none absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-sky-300/45"></span>
+        <span class="curtain-meta-fade pointer-events-none absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-sky-300/45"></span>
+        <span class="curtain-meta-fade pointer-events-none absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-sky-300/45"></span>
+        <div class="overflow-hidden py-0.5">
+          <p class="lang-zh curtain-tech-name text-3xl sm:text-5xl font-black tracking-[0.28em] pl-[0.28em] leading-tight">
+            岳朝泉 (Brady)
+          </p>
+          <p class="lang-en curtain-tech-name text-2xl sm:text-4xl font-bold tracking-[0.16em] pl-[0.16em] uppercase leading-tight">
+            Chao-Cyuan Yue
+          </p>
+        </div>
+      </div>
+
+      <div class="overflow-hidden mt-3">
+        <p class="curtain-sub-rise text-[11px] sm:text-xs font-medium tracking-[0.30em] pl-[0.30em] uppercase text-sky-200/80">
+          <span class="lang-zh">CHAO-CYUAN YUE · BRADY</span>
+          <span class="lang-en">BRADY · 岳 朝 泉</span>
+        </p>
+      </div>
+      <p class="curtain-meta-fade mt-4 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-slate-400/90">
+        PPM · YueReadsAI · Tech Community
+      </p>
+    </div>
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-px"
+      style="background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55), transparent);"
+    ></div>
+  </div>
+
   <!-- Fixed WebGL 3-Octave FBM Fluid + Organic Liquid Glass Caustic Backdrop (Fallback: #070b14) -->
   <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" style="background-color: #070b14;">
     <canvas id="fluted-glass-bg" class="block w-full h-full"></canvas>
   </div>
 
   <!-- Foreground Layer -->
-  <div class="relative z-10 min-h-screen flex flex-col">
-    <!-- Top Navigation Bar (Featured YueReadsAI CTA, ZH/EN Switcher, Facebook & Instagram) -->
-    <header class="border-b border-sky-100/12 bg-[#060b16]/65 backdrop-blur-xl sticky top-0 z-50">
-      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4 lg:gap-6">
-        <a href="#top" class="font-bold text-base text-white hover:text-sky-300 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0">
-          <span class="lang-zh">岳朝泉 (Brady)</span>
-          <span class="lang-zh hidden sm:inline text-xs font-mono text-slate-300/75 font-normal">(Chao-Cyuan Yue)</span>
-          <span class="lang-en">Chao-Cyuan Yue</span>
-          <span class="lang-en hidden sm:inline text-xs font-mono text-slate-300/75 font-normal">(Brady)</span>
+  <div id="page-shell" class="relative z-10 min-h-screen flex flex-col overflow-x-clip">
+    <!-- Top Navigation Bar (Decluttered mobile bar + thumb-friendly slide-down drawer) -->
+    <header class="border-b border-sky-100/12 bg-[#060b16]/75 backdrop-blur-xl sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
+        <a href="#top" onclick="window.closeMobileMenu && window.closeMobileMenu()" class="font-bold text-sm sm:text-base text-white hover:text-sky-300 transition-colors flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 min-w-0">
+          <span class="lang-zh sm:hidden">岳朝泉</span>
+          <span class="lang-zh hidden sm:inline">岳朝泉 (Brady)</span>
+          <span class="lang-zh hidden md:inline text-xs font-mono text-slate-300/75 font-normal">(Chao-Cyuan Yue)</span>
+          <span class="lang-en sm:hidden">Brady Yue</span>
+          <span class="lang-en hidden sm:inline">Chao-Cyuan Yue</span>
+          <span class="lang-en hidden md:inline text-xs font-mono text-slate-300/75 font-normal">(Brady)</span>
         </a>
 
         <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-slate-300/90">
@@ -215,14 +393,14 @@
           </a>
         </nav>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Primary Featured CTA: 岳讀AI -->
           <a
             href="https://yuereadsai.github.io/"
             target="_blank"
             rel="noopener noreferrer"
             title="岳讀AI (YueReadsAI): https://yuereadsai.github.io/"
-            class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-sm shadow-sky-400/20 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            class="px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-semibold rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-sm shadow-sky-400/20 transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0"
           >
             <span aria-hidden="true">✦</span>
             <span class="lang-zh">岳讀AI</span>
@@ -234,7 +412,7 @@
           <button
             type="button"
             onclick="window.toggleLang && window.toggleLang()"
-            class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] text-slate-100 transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-semibold rounded-lg border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] text-slate-100 transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             title="Switch Language / 切換語言"
           >
             <svg class="w-3.5 h-3.5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -242,33 +420,96 @@
             <span class="lang-en">繁中</span>
           </button>
 
-          <!-- Facebook -->
+          <!-- Facebook (desktop/tablet bar; moves to mobile drawer on <sm) -->
           <a
             href="https://www.facebook.com/Chao.Cyuan.Yue/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
             title="Facebook: Chao.Cyuan.Yue"
-            class="px-2.5 lg:px-3 py-1.5 text-xs font-semibold rounded-lg border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] hover:border-sky-300/40 text-slate-100 transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            class="hidden sm:flex px-2.5 lg:px-3 py-1.5 text-xs font-semibold rounded-lg border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] hover:border-sky-300/40 text-slate-100 transition-colors items-center gap-1.5 whitespace-nowrap"
           >
             <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             <span class="hidden lg:inline">Facebook</span>
           </a>
 
-          <!-- Instagram -->
+          <!-- Instagram (desktop/tablet bar; moves to mobile drawer on <sm) -->
           <a
             href="https://www.instagram.com/yue_cyuan/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
             title="Instagram: @yue_cyuan"
-            class="px-2.5 lg:px-3 py-1.5 text-xs font-semibold rounded-lg border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] hover:border-pink-300/40 text-slate-100 transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            class="hidden sm:flex px-2.5 lg:px-3 py-1.5 text-xs font-semibold rounded-lg border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] hover:border-pink-300/40 text-slate-100 transition-colors items-center gap-1.5 whitespace-nowrap"
           >
             <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
             <span class="hidden lg:inline">Instagram</span>
           </a>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            onclick="window.toggleMobileMenu && window.toggleMobileMenu()"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.14] text-slate-100 transition-colors cursor-pointer"
+          >
+            <svg id="mobile-icon-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg id="mobile-icon-close" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
         </div>
       </div>
+
+      <!-- Mobile Slide-Down Drawer -->
+      <div id="mobile-drawer" class="hidden md:hidden border-t border-sky-100/12 bg-[#060b16]/95 backdrop-blur-2xl px-4 py-4 space-y-3">
+        <a
+          href="https://yuereadsai.github.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="window.closeMobileMenu && window.closeMobileMenu()"
+          class="w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 flex items-center justify-between transition-colors"
+        >
+          <span class="flex items-center gap-2">
+            <span aria-hidden="true">✦</span>
+            <span class="lang-zh">岳讀AI · AI 互動科普</span>
+            <span class="lang-en">YueReadsAI · Interactive Tech</span>
+          </span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#projects" onclick="window.closeMobileMenu && window.closeMobileMenu()" class="min-h-[44px] px-3.5 py-2.5 rounded-xl border border-sky-100/12 bg-white/[0.04] hover:bg-white/[0.10] text-sm font-medium text-slate-100 flex items-center justify-center transition-colors">
+            <span class="lang-zh">專案與著作</span>
+            <span class="lang-en">Projects &amp; Papers</span>
+          </a>
+          <a href="#experience" onclick="window.closeMobileMenu && window.closeMobileMenu()" class="min-h-[44px] px-3.5 py-2.5 rounded-xl border border-sky-100/12 bg-white/[0.04] hover:bg-white/[0.10] text-sm font-medium text-slate-100 flex items-center justify-center transition-colors">
+            <span class="lang-zh">經歷與歷程</span>
+            <span class="lang-en">Experience</span>
+          </a>
+          <a href="#skills" onclick="window.closeMobileMenu && window.closeMobileMenu()" class="min-h-[44px] px-3.5 py-2.5 rounded-xl border border-sky-100/12 bg-white/[0.04] hover:bg-white/[0.10] text-sm font-medium text-slate-100 flex items-center justify-center transition-colors">
+            <span class="lang-zh">專業技能</span>
+            <span class="lang-en">Skills</span>
+          </a>
+          <a href="#contact" onclick="window.closeMobileMenu && window.closeMobileMenu()" class="min-h-[44px] px-3.5 py-2.5 rounded-xl border border-sky-100/12 bg-white/[0.04] hover:bg-white/[0.10] text-sm font-medium text-slate-100 flex items-center justify-center transition-colors">
+            <span class="lang-zh">聯絡我</span>
+            <span class="lang-en">Contact</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-sky-100/12">
+          <a href="https://www.facebook.com/Chao.Cyuan.Yue/" target="_blank" rel="noopener noreferrer" onclick="window.closeMobileMenu && window.closeMobileMenu()" class="min-h-[44px] px-3 py-2.5 text-xs font-semibold rounded-xl border border-sky-100/15 bg-white/[0.05] text-slate-100 flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener noreferrer" onclick="window.closeMobileMenu && window.closeMobileMenu()" class="min-h-[44px] px-3 py-2.5 text-xs font-semibold rounded-xl border border-sky-100/15 bg-white/[0.05] text-slate-100 flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+
       <!-- Hairline Reading Progress Bar -->
       <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[1.5px] pointer-events-none overflow-hidden">
         <div id="reading-progress" class="h-full w-full bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-300 origin-left" style="transform: scaleX(0);"></div>
@@ -276,13 +517,13 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-6 flex-1 w-full">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 flex-1 w-full">
       <!-- Hero Section -->
-      <section id="top" class="pt-6 pb-16 md:pt-10 md:pb-20">
-        <div class="glass-surface glass-interactive relative p-6 sm:p-8 lg:p-10 rounded-3xl mb-8">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <section id="top" class="pt-4 pb-12 sm:pt-6 sm:pb-16 md:pt-10 md:pb-20">
+        <div class="glass-surface glass-interactive relative p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl mb-6 sm:mb-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
             <!-- Natural 4:3 Landscape Portrait Card (unchanged ./avatar.jpg path, no overscaling) -->
-            <div class="md:col-span-5 lg:col-span-4 w-full max-w-[360px] mx-auto md:max-w-none">
+            <div class="md:col-span-5 lg:col-span-4 w-full max-w-[290px] sm:max-w-[350px] mx-auto md:max-w-none">
               <div id="portrait-tilt-card" class="portrait-tilt relative rounded-2xl p-1.5 bg-gradient-to-br from-sky-300/25 via-white/5 to-slate-950/60 border border-sky-100/15 shadow-xl group">
                 <div class="rounded-[12px] overflow-hidden bg-slate-950/90 border border-white/10">
                   <div class="relative aspect-[4/3] overflow-hidden bg-slate-900 flex items-center justify-center">
@@ -373,12 +614,12 @@
                 <a href="mailto:brady910108@gmail.com" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-sky-100/14 bg-white/[0.05] hover:bg-white/[0.11] hover:border-sky-400/50 text-slate-100 transition-colors">Email</a>
               </div>
 
-              <div class="pt-2 flex flex-wrap items-center gap-3">
-                <a href="#projects" class="px-5 py-2.5 text-xs sm:text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-lg transition-colors">
+              <div class="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+                <a href="#projects" class="px-4 sm:px-5 py-2.5 min-h-[44px] sm:min-h-0 inline-flex items-center justify-center text-center text-xs sm:text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-lg transition-colors">
                   <span class="lang-zh">瀏覽核心成果與著作</span>
                   <span class="lang-en">Explore Projects &amp; Papers</span>
                 </a>
-                <a href="#contact" class="px-4 py-2.5 text-xs sm:text-sm font-medium border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg text-slate-100 transition-colors">
+                <a href="#contact" class="px-4 py-2.5 min-h-[44px] sm:min-h-0 inline-flex items-center justify-center text-center text-xs sm:text-sm font-medium border border-sky-100/15 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg text-slate-100 transition-colors">
                   <span class="lang-zh">聯絡我與合作洽詢</span>
                   <span class="lang-en">Get in Touch</span>
                 </a>
@@ -388,31 +629,31 @@
         </div>
 
         <!-- Proof metrics -->
-        <div id="hero-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div data-reveal="" data-reveal-delay="1" class="glass-panel-subtle glass-interactive p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
-            <span class="lang-zh block text-2xl font-bold text-white tabular-nums"><span data-count-to="20">20</span> 萬+ 人</span>
+        <div id="hero-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div data-reveal="" data-reveal-delay="1" class="glass-panel-subtle glass-interactive p-4 sm:p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
+            <span class="lang-zh block text-xl sm:text-2xl font-bold text-white tabular-nums"><span data-count-to="20">20</span> 萬+ 人</span>
             <span class="lang-zh text-xs text-slate-300/80">華為/榮耀/三星 手機品牌社群</span>
-            <span class="lang-en block text-2xl font-bold text-white tabular-nums"><span data-count-to="200">200</span>K+</span>
+            <span class="lang-en block text-xl sm:text-2xl font-bold text-white tabular-nums"><span data-count-to="200">200</span>K+</span>
             <span class="lang-en text-xs text-slate-300/80">HUAWEI / HONOR / SAMSUNG Fan Communities</span>
           </div>
-          <div data-reveal="" data-reveal-delay="2" class="glass-panel-subtle glass-interactive p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
-            <span class="lang-zh block text-2xl font-bold text-white tabular-nums"><span data-count-to="7">7</span> 篇論文</span>
+          <div data-reveal="" data-reveal-delay="2" class="glass-panel-subtle glass-interactive p-4 sm:p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
+            <span class="lang-zh block text-xl sm:text-2xl font-bold text-white tabular-nums"><span data-count-to="7">7</span> 篇論文</span>
             <span class="lang-zh text-xs text-slate-300/80">參與撰寫 2 篇期刊 + 5 篇會議</span>
-            <span class="lang-en block text-2xl font-bold text-white tabular-nums"><span data-count-to="7">7</span> Papers</span>
+            <span class="lang-en block text-xl sm:text-2xl font-bold text-white tabular-nums"><span data-count-to="7">7</span> Papers</span>
             <span class="lang-en text-xs text-slate-300/80">Co-authored 2 Journal + 5 Conference Papers</span>
           </div>
-          <div data-reveal="" data-reveal-delay="3" class="glass-panel-subtle glass-interactive p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
-            <span class="lang-zh block text-2xl font-bold text-white">中 · 英 · 台</span>
+          <div data-reveal="" data-reveal-delay="3" class="glass-panel-subtle glass-interactive p-4 sm:p-5 rounded-2xl hover:-translate-y-0.5 hover:border-sky-300/30">
+            <span class="lang-zh block text-xl sm:text-2xl font-bold text-white">中 · 英 · 台</span>
             <span class="lang-zh text-xs text-slate-300/80">多語言溝通與國際交流能力</span>
-            <span class="lang-en block text-2xl font-bold text-white">ZH · EN · TW</span>
+            <span class="lang-en block text-xl sm:text-2xl font-bold text-white">ZH · EN · TW</span>
             <span class="lang-en text-xs text-slate-300/80">Mandarin, English &amp; Taiwanese Communication</span>
           </div>
         </div>
       </section>
 
       <!-- Section 01: Projects & Publications -->
-      <section id="projects" class="py-20 border-t border-sky-100/12">
-        <div data-reveal="" class="space-y-5 mb-10">
+      <section id="projects" class="py-14 sm:py-20 border-t border-sky-100/12">
+        <div data-reveal="" class="space-y-4 sm:space-y-5 mb-8 sm:mb-10">
           <div>
             <span class="text-xs font-medium tracking-wider text-sky-300">Projects &amp; Publications</span>
             <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
@@ -424,187 +665,187 @@
           </div>
 
           <!-- Clean Wrapping Interactive Category Filter Tabs (no native scrollbar) -->
-          <div class="glass-panel-subtle inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl">
-            <button type="button" data-filter="all" onclick="window.setProjectFilter && window.setProjectFilter('all')" class="filter-tab-active px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white cursor-pointer">
+          <div class="glass-panel-subtle inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl w-full sm:w-auto">
+            <button type="button" data-filter="all" onclick="window.setProjectFilter && window.setProjectFilter('all')" class="filter-tab-active px-3 sm:px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white cursor-pointer">
               <span class="lang-zh">全部成果</span>
               <span class="lang-en">All Work</span>
             </button>
-            <button type="button" data-filter="ai" onclick="window.setProjectFilter && window.setProjectFilter('ai')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+            <button type="button" data-filter="ai" onclick="window.setProjectFilter && window.setProjectFilter('ai')" class="px-3 sm:px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
               <span class="lang-zh">AI 專案與學伴</span>
               <span class="lang-en">AI Projects</span>
             </button>
-            <button type="button" data-filter="pm" onclick="window.setProjectFilter && window.setProjectFilter('pm')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+            <button type="button" data-filter="pm" onclick="window.setProjectFilter && window.setProjectFilter('pm')" class="px-3 sm:px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
               <span class="lang-zh">產品專案管理 (PPM)</span>
               <span class="lang-en">PPM Practice</span>
             </button>
-            <button type="button" data-filter="publications" onclick="window.setProjectFilter && window.setProjectFilter('publications')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+            <button type="button" data-filter="publications" onclick="window.setProjectFilter && window.setProjectFilter('publications')" class="px-3 sm:px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
               <span class="lang-zh">參與撰寫著作 (7篇)</span>
               <span class="lang-en">Publications (7)</span>
             </button>
-            <button type="button" data-filter="community" onclick="window.setProjectFilter && window.setProjectFilter('community')" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
+            <button type="button" data-filter="community" onclick="window.setProjectFilter && window.setProjectFilter('community')" class="px-3 sm:px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-xl transition-all duration-150 whitespace-nowrap text-slate-300 hover:text-white hover:bg-white/[0.06] cursor-pointer">
               <span class="lang-zh">科技社群 (20萬人)</span>
               <span class="lang-en">Communities (200K+)</span>
             </button>
           </div>
         </div>
 
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-10">
           
-          <article data-reveal="" data-category="ai" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30 ring-1 ring-sky-400/30">
+          <article data-reveal="" data-category="ai" class="lang-zh glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30 ring-1 ring-sky-400/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI 互動應用與學伴 · 2026 - 現在</span>
                 <span class="text-sky-300 font-semibold">互動式科技與資訊科學科普網頁</span>
               </div>
-              <h3 class="text-lg font-bold text-white">岳讀AI (YueReadsAI) — 互動式科技科普網頁</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">岳讀AI (YueReadsAI) — 互動式科技科普網頁</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">與 AI 協力設計開發，透過互動式網頁與動畫，以簡單有趣的方式認識日常生活中的科技與資訊科學</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">本專案由 ChaoCyuan Yue 與 AI 協力設計開發，透過互動式網頁與動畫，以簡單、有趣的方式介紹日常生活中的科技、電腦與資訊科學基礎知識。希望讓每個人都能在探索與遊玩的過程中，自然理解科技背後的運作原理。</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">AI 協作開發 · 互動式網頁 · 動畫視覺化 · 資訊科學科普</span>
-              <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">前往體驗岳讀AI →</a>
+              <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[38px] sm:min-h-0 font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">前往體驗岳讀AI →</a>
             </div>
           </article>
-          <article data-reveal="" data-category="pm" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="pm" class="lang-zh glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>產品專案管理 (PPM) · 2026 - 現在</span>
                 <span class="text-sky-300 font-semibold">2026 起在職學習 · 產品專案管理 (PPM)</span>
               </div>
-              <h3 class="text-lg font-bold text-white">鴻璟科技 (Lionic) 產品專案管理 (PPM) 流程學習與協同</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">鴻璟科技 (Lionic) 產品專案管理 (PPM) 流程學習與協同</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">2026 在職積極學習軟硬體產品專案管理流程，協助團隊時程追蹤與跨部門溝通協作</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">於鴻璟科技 PPM 部門持續在職學習產品專案管理實務。以認真負責與主動好學態度，熟悉公司專案流程，協助整理需求細節、追蹤研發測試進度，並在實務中累積專案推展經驗。</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">專案管理流程 (學習中) · 需求整理與彙整 · 跨部門溝通協調 · 時程追蹤</span>
               
             </div>
           </article>
-          <article data-reveal="" data-category="ai" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="ai" class="lang-zh glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI 互動應用與學伴 · 2024 - 2026</span>
                 <span class="text-sky-300 font-semibold">參與撰寫 2 篇期刊 + 5 篇國際會議論文</span>
               </div>
-              <h3 class="text-lg font-bold text-white">台英語AI學伴與跨國人機協同學習推廣</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">台英語AI學伴與跨國人機協同學習推廣</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">參與李健興教授跨國研究計畫，參與撰寫 2 篇期刊 + 5 篇國際會議論文，實施校園場域實證</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">碩士期間參與國立臺南大學李健興教授指導之「台英語AI學伴」研究計畫。協助模型建置、系統測試，並親赴國內多所國中小學校園進行場域教學驗證與成果推廣。</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">Python · Generative AI · LLM 應用 · 台英語多語言互動</span>
               
             </div>
           </article>
-          <article data-reveal="" data-category="community" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="community" class="lang-zh glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>科技社群營運 (20萬人) · 2015 - 現在</span>
                 <span class="text-sky-300 font-semibold">華為/榮耀/三星社群 · 20 萬人以上</span>
               </div>
-              <h3 class="text-lg font-bold text-white">手機品牌粉絲社群 (華為、榮耀、三星) 運營管理</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">手機品牌粉絲社群 (華為、榮耀、三星) 運營管理</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">深耕 3C 科技社群近 10 年，成員總數 20 萬人以上，具備豐富活動策劃與用戶溝通經驗</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">長期擔任華為 (HUAWEI)、榮耀 (HONOR) 以及三星 (SAMSUNG) 等手機品牌粉絲社群核心管理者，社群成員總數超過 20 萬人。</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">社群營運管理 · 實體活動企劃與主持 · 品牌合作互惠 · 用戶反饋提煉</span>
               
             </div>
           </article>
-          <article data-reveal="" data-category="community" class="lang-zh glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="community" class="lang-zh glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>科技社群營運 (20萬人) · 2021 - 現在</span>
                 <span class="text-sky-300 font-semibold">長期累積數十篇熱門評測文案</span>
               </div>
-              <h3 class="text-lg font-bold text-white">科技產品深度評測與開箱內容創作專案</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">科技產品深度評測與開箱內容創作專案</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">撰寫旗艦手機、耳機配件等開箱評測，真實體驗結合規格說明</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">撰寫數十篇旗艦手機、音訊配件、保護周邊深度開箱文章，結合使用者情境與客觀規格解析。</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">內容企劃 · 產品開箱 · 體驗評測 · 圖文編排</span>
-              <a href="https://yuecyuan01.pixnet.net/blog" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">開啟連結 →</a>
+              <a href="https://yuecyuan01.pixnet.net/blog" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[38px] sm:min-h-0 font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">開啟連結 →</a>
             </div>
           </article>
           
-          <article data-reveal="" data-category="ai" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30 ring-1 ring-sky-400/30">
+          <article data-reveal="" data-category="ai" class="lang-en glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30 ring-1 ring-sky-400/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI Web &amp; Co-Learning · 2026 – Present</span>
                 <span class="text-sky-300 font-semibold">Interactive Tech &amp; CS Web Platform</span>
               </div>
-              <h3 class="text-lg font-bold text-white">YueReadsAI (岳讀AI) — Interactive Tech &amp; CS Explainer</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">YueReadsAI (岳讀AI) — Interactive Tech &amp; CS Explainer</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">Co-designed and developed with AI, introducing everyday technology and computer science fundamentals through interactive web experiences and animations.</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">Co-designed and developed by Chao-Cyuan Yue with AI. Through interactive web pages and animations, YueReadsAI introduces everyday technology, computing, and computer science fundamentals in a simple, engaging way—helping everyone naturally understand how technology works through exploration and play.</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">AI Co-Creation · Interactive Web · Visual Animations · CS Fundamentals</span>
-              <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">Visit YueReadsAI →</a>
+              <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[38px] sm:min-h-0 font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">Visit YueReadsAI →</a>
             </div>
           </article>
-          <article data-reveal="" data-category="pm" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="pm" class="lang-en glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>Product Project Management (PPM) · 2026 – Present</span>
                 <span class="text-sky-300 font-semibold">Joined 2026 · On-the-Job PPM Learning</span>
               </div>
-              <h3 class="text-lg font-bold text-white">Lionic Corporation — Product Project Management (PPM) Learning &amp; Coordination</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">Lionic Corporation — Product Project Management (PPM) Learning &amp; Coordination</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">Joined in 2026 to learn hardware/software product project workflows, supporting schedule tracking and cross-functional communication.</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">Currently learning Product Project Management practices hands-on in Lionic Corporation’s PPM department. Approaching each task with accountability and curiosity—organizing requirements, following up on R&amp;D and QA progress, and building practical execution experience.</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">PPM Workflows (Learning) · Requirement Organization · Cross-Team Alignment · Schedule Tracking</span>
               
             </div>
           </article>
-          <article data-reveal="" data-category="ai" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="ai" class="lang-en glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>AI Web &amp; Co-Learning · 2024 – 2026</span>
                 <span class="text-sky-300 font-semibold">Co-authored 2 Journal + 5 Conference Papers</span>
               </div>
-              <h3 class="text-lg font-bold text-white">Taiwanese-English AI Learning Companion &amp; Co-Learning Outreach</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">Taiwanese-English AI Learning Companion &amp; Co-Learning Outreach</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">Member of Prof. Chang-Shing Lee’s international research team; co-authored 2 journal articles &amp; 5 international conference papers with K–12 field trials.</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">Participated in the &quot;Taiwanese-English AI Learning Companion&quot; project during my M.S. studies at National University of Tainan under Prof. Chang-Shing Lee. Assisted with system testing, multilingual interaction workflows, and on-site teaching trials across Taiwanese K–12 schools.</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">Python · Generative AI · LLM Applications · Taiwanese-English Interaction</span>
               
             </div>
           </article>
-          <article data-reveal="" data-category="community" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="community" class="lang-en glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>Tech Communities (200K+) · 2015 – Present</span>
                 <span class="text-sky-300 font-semibold">HUAWEI / HONOR / SAMSUNG · 200K+ Members</span>
               </div>
-              <h3 class="text-lg font-bold text-white">Smartphone Brand Fan Communities (HUAWEI, HONOR, SAMSUNG) Operations</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">Smartphone Brand Fan Communities (HUAWEI, HONOR, SAMSUNG) Operations</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">Nearly 10 years growing 3C tech communities to 200,000+ members with offline events, hosting, and brand collaborations.</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">Core administrator and community builder for HUAWEI, HONOR, and SAMSUNG smartphone fan communities across Taiwan, reaching a combined 200,000+ members.</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">Community Operations · Offline Event Hosting · Brand Partnerships · User Feedback Insights</span>
               
             </div>
           </article>
-          <article data-reveal="" data-category="community" class="lang-en glass-surface glass-interactive p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
+          <article data-reveal="" data-category="community" class="lang-en glass-surface glass-interactive p-5 sm:p-7 rounded-2xl flex flex-col justify-between hover:-translate-y-0.5 hover:border-sky-300/30">
             <div>
               <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300/75 mb-3">
                 <span>Tech Communities (200K+) · 2021 – Present</span>
                 <span class="text-sky-300 font-semibold">Dozens of Popular Tech Reviews</span>
               </div>
-              <h3 class="text-lg font-bold text-white">In-Depth 3C Product Reviews &amp; Unboxing Content</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">In-Depth 3C Product Reviews &amp; Unboxing Content</h3>
               <p class="text-xs text-sky-300/90 mt-1.5 mb-3">Hands-on reviews of flagship smartphones, audio wearables, and accessories pairing real usage with clear spec explanations.</p>
               <p class="text-sm text-slate-200/85 mb-5 leading-relaxed">Authored dozens of in-depth unboxing and review articles covering flagship smartphones, wireless earbuds, and protective accessories, combining real-world scenarios with objective analysis.</p>
             </div>
-            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="pt-4 border-t border-sky-100/10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 text-xs">
               <span class="font-mono text-slate-200/90">Content Planning · Product Unboxing · Hands-On Reviews · Visual Layout</span>
-              <a href="https://yuecyuan01.pixnet.net/blog" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">Visit Link →</a>
+              <a href="https://yuecyuan01.pixnet.net/blog" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[38px] sm:min-h-0 font-semibold text-sky-300 hover:text-sky-200 hover:underline whitespace-nowrap">Visit Link →</a>
             </div>
           </article>
         </div>
 
         <!-- Academic Publications -->
-        <div id="publications-card" data-reveal="" class="glass-surface glass-interactive p-6 sm:p-8 rounded-2xl space-y-8">
+        <div id="publications-card" data-reveal="" class="glass-surface glass-interactive p-5 sm:p-8 rounded-2xl space-y-6 sm:space-y-8 break-words">
           <div class="pb-4 border-b border-sky-100/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 class="text-lg font-bold text-white">
               <span class="lang-zh">參與撰寫學術著作 (Academic Publications) · 7 篇</span>
@@ -679,8 +920,8 @@
       </section>
 
       <!-- Section 02: Experience, Education & Languages -->
-      <section id="experience" class="py-20 border-t border-sky-100/12">
-        <div data-reveal="" class="mb-10">
+      <section id="experience" class="py-14 sm:py-20 border-t border-sky-100/12">
+        <div data-reveal="" class="mb-8 sm:mb-10">
           <span class="text-xs font-medium tracking-wider text-sky-300">Career &amp; Journey</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
             <span class="lang-zh">02. 經歷與歷程</span>
@@ -690,14 +931,14 @@
           <p class="lang-en text-sm text-slate-300/85 mt-1.5 max-w-xl leading-relaxed">My journey from managing 200K+ tech fan communities and graduate AI research outreach at NUTN to learning Product Project Management (PPM) at Lionic Corporation.</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10">
           <!-- Work History -->
-          <div data-reveal="" class="lg:col-span-8 glass-surface glass-interactive p-6 sm:p-8 rounded-2xl space-y-6">
+          <div data-reveal="" class="lg:col-span-8 glass-surface glass-interactive p-5 sm:p-8 rounded-2xl space-y-6">
             <h3 class="text-base font-bold text-white pb-4 border-b border-sky-100/12">
               <span class="lang-zh">工作與研發經歷 (Work History)</span>
               <span class="lang-en">Work &amp; Research History</span>
             </h3>
-            <div id="exp-timeline" class="relative space-y-10 pl-5">
+            <div id="exp-timeline" class="relative space-y-8 sm:space-y-10 pl-5">
               <div aria-hidden="true" class="absolute left-0 top-1.5 bottom-1.5 w-[1.5px] bg-sky-100/16 rounded-full"></div>
               <div id="exp-timeline-fill" aria-hidden="true" class="absolute left-0 top-1.5 bottom-1.5 w-[1.5px] bg-gradient-to-b from-blue-500 via-sky-400 to-cyan-300 rounded-full origin-top" style="transform: scaleY(0.18);"></div>
               
@@ -834,8 +1075,8 @@
           </div>
 
           <!-- Education, Languages & Traits -->
-          <div class="lg:col-span-4 space-y-6">
-            <div data-reveal="" data-reveal-delay="1" class="glass-surface glass-interactive rounded-2xl p-6 space-y-4">
+          <div class="lg:col-span-4 space-y-5 sm:space-y-6">
+            <div data-reveal="" data-reveal-delay="1" class="glass-surface glass-interactive rounded-2xl p-5 sm:p-6 space-y-4">
               <h3 class="text-base font-bold text-white pb-3 border-b border-sky-100/12">
                 <span class="lang-zh">學歷與研究背景 (Education)</span>
                 <span class="lang-en">Education &amp; Research</span>
@@ -882,7 +1123,7 @@
               </div>
             </div>
 
-            <div data-reveal="" data-reveal-delay="2" class="glass-surface glass-interactive rounded-2xl p-6 space-y-4">
+            <div data-reveal="" data-reveal-delay="2" class="glass-surface glass-interactive rounded-2xl p-5 sm:p-6 space-y-4">
               <h3 class="text-base font-bold text-white pb-3 border-b border-sky-100/12">
                 <span class="lang-zh">語言能力與認證 (Languages)</span>
                 <span class="lang-en">Languages &amp; Licenses</span>
@@ -949,7 +1190,7 @@
               </div>
             </div>
 
-            <div data-reveal="" data-reveal-delay="3" class="glass-panel-subtle glass-interactive rounded-2xl p-6 text-xs text-slate-200/85 space-y-2.5">
+            <div data-reveal="" data-reveal-delay="3" class="glass-panel-subtle glass-interactive rounded-2xl p-5 sm:p-6 text-xs text-slate-200/85 space-y-2.5">
               <h4 class="font-semibold text-white">
                 <span class="lang-zh">產品專案管理 (PPM) 特質與優勢</span>
                 <span class="lang-en">PPM Traits &amp; Personal Strengths</span>
@@ -962,8 +1203,8 @@
       </section>
 
       <!-- Section 03: Skills -->
-      <section id="skills" class="py-20 border-t border-sky-100/12">
-        <div data-reveal="" class="mb-10">
+      <section id="skills" class="py-14 sm:py-20 border-t border-sky-100/12">
+        <div data-reveal="" class="mb-8 sm:mb-10">
           <span class="text-xs font-medium tracking-wider text-sky-300">Skills &amp; Competencies</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
             <span class="lang-zh">03. 專業技能與核心特質</span>
@@ -973,162 +1214,162 @@
           <p class="lang-en text-sm text-slate-300/85 mt-1.5 max-w-xl leading-relaxed">Grounded in ongoing PPM workflow learning, AI-assisted web &amp; research practice, 200K+ community operations, and strong interpersonal communication.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           
-          <div data-reveal="" data-reveal-delay="1" class="lang-zh glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
+          <div data-reveal="" data-reveal-delay="1" class="lang-zh glass-surface glass-interactive p-5 sm:p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">產品專案管理 (在職學習與推進)</h3>
             <div class="divide-y divide-sky-100/10">
               
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">專案管理流程熟悉 (2026 在職學習中)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">持續精進</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">專案管理流程熟悉 (2026 在職學習中)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">持續精進</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">跨部門溝通協同 (研發 / 測試 / 業務)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">外向善溝通</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">跨部門溝通協同 (研發 / 測試 / 業務)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">外向善溝通</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">需求梳理與功能進度追蹤</span>
-                <span class="text-slate-300/75 whitespace-nowrap">積極落實</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">需求梳理與功能進度追蹤</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">積極落實</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">問題排查與主動尋找解法</span>
-                <span class="text-slate-300/75 whitespace-nowrap">核心特質</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">問題排查與主動尋找解法</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">核心特質</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">終端使用者回饋與痛點提煉</span>
-                <span class="text-slate-300/75 whitespace-nowrap">熟練</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">終端使用者回饋與痛點提煉</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">熟練</span>
               </div>
             </div>
           </div>
-          <div data-reveal="" data-reveal-delay="2" class="lang-zh glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
+          <div data-reveal="" data-reveal-delay="2" class="lang-zh glass-surface glass-interactive p-5 sm:p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">人工智慧與研究實務 (AI &amp; Research)</h3>
             <div class="divide-y divide-sky-100/10">
               
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">生成式 AI 與 LLM 應用整合</span>
-                <span class="text-slate-300/75 whitespace-nowrap">實務經驗</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">生成式 AI 與 LLM 應用整合</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">實務經驗</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">台英語AI學伴系統人機互動</span>
-                <span class="text-slate-300/75 whitespace-nowrap">參與研發</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">台英語AI學伴系統人機互動</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">參與研發</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">AI 協作互動網頁開發 (岳讀AI)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">個人專案</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">AI 協作互動網頁開發 (岳讀AI)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">個人專案</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Prompt Engineering 應用與調整</span>
-                <span class="text-slate-300/75 whitespace-nowrap">熟悉</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Prompt Engineering 應用與調整</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">熟悉</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">系統測試與校園場域教學驗證</span>
-                <span class="text-slate-300/75 whitespace-nowrap">實務推廣</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">系統測試與校園場域教學驗證</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">實務推廣</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">學術論文參與撰寫 (2 期刊 + 5 國際會議)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">共同作者</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">學術論文參與撰寫 (2 期刊 + 5 國際會議)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">共同作者</span>
               </div>
             </div>
           </div>
-          <div data-reveal="" data-reveal-delay="3" class="lang-zh glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
+          <div data-reveal="" data-reveal-delay="3" class="lang-zh glass-surface glass-interactive p-5 sm:p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">社群營運、語言能力與特質</h3>
             <div class="divide-y divide-sky-100/10">
               
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">科技社群管理 (華為/榮耀/三星 20萬+ 人)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">近10年經驗</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">科技社群管理 (華為/榮耀/三星 20萬+ 人)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">近10年經驗</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">實體活動籌備、現場演說與主持</span>
-                <span class="text-slate-300/75 whitespace-nowrap">外向擅長</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">實體活動籌備、現場演說與主持</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">外向擅長</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">語言能力：中文 · 英語 · 台語</span>
-                <span class="text-slate-300/75 whitespace-nowrap">良好溝通</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">語言能力：中文 · 英語 · 台語</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">良好溝通</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">個人核心特質：外向、善於溝通、解決問題</span>
-                <span class="text-slate-300/75 whitespace-nowrap">個人優勢</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">個人核心特質：外向、善於溝通、解決問題</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">個人優勢</span>
               </div>
             </div>
           </div>
           
-          <div data-reveal="" data-reveal-delay="1" class="lang-en glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
+          <div data-reveal="" data-reveal-delay="1" class="lang-en glass-surface glass-interactive p-5 sm:p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">Product Project Management (Learning &amp; Practice)</h3>
             <div class="divide-y divide-sky-100/10">
               
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Project Workflow Fundamentals (Learning since 2026)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Growing</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Project Workflow Fundamentals (Learning since 2026)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Growing</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Cross-Team Communication (R&amp;D / QA / Business)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Outgoing</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Cross-Team Communication (R&amp;D / QA / Business)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Outgoing</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Requirement Alignment &amp; Progress Follow-Up</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Hands-On</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Requirement Alignment &amp; Progress Follow-Up</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Hands-On</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Troubleshooting &amp; Proactive Problem-Solving</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Core Trait</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Troubleshooting &amp; Proactive Problem-Solving</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Core Trait</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">End-User Feedback &amp; Pain-Point Synthesis</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Experienced</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">End-User Feedback &amp; Pain-Point Synthesis</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Experienced</span>
               </div>
             </div>
           </div>
-          <div data-reveal="" data-reveal-delay="2" class="lang-en glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
+          <div data-reveal="" data-reveal-delay="2" class="lang-en glass-surface glass-interactive p-5 sm:p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">AI Applications &amp; Research Practice</h3>
             <div class="divide-y divide-sky-100/10">
               
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Generative AI &amp; LLM Integration</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Practical</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Generative AI &amp; LLM Integration</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Practical</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Taiwanese-English AI Companion HCI</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Co-Developed</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Taiwanese-English AI Companion HCI</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Co-Developed</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">AI-Assisted Interactive Web (YueReadsAI)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Side Project</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">AI-Assisted Interactive Web (YueReadsAI)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Side Project</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Prompt Engineering &amp; Iteration</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Familiar</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Prompt Engineering &amp; Iteration</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Familiar</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">System Testing &amp; K–12 Field Validation</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Outreach</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">System Testing &amp; K–12 Field Validation</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Outreach</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Academic Paper Co-Authoring (2 Journal + 5 Conf.)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Co-Author</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Academic Paper Co-Authoring (2 Journal + 5 Conf.)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Co-Author</span>
               </div>
             </div>
           </div>
-          <div data-reveal="" data-reveal-delay="3" class="lang-en glass-surface glass-interactive p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
+          <div data-reveal="" data-reveal-delay="3" class="lang-en glass-surface glass-interactive p-5 sm:p-6 rounded-2xl space-y-4 hover:-translate-y-0.5 hover:border-sky-300/30">
             <h3 class="text-sm font-bold text-white pb-3 border-b border-sky-100/12">Community, Languages &amp; Personal Strengths</h3>
             <div class="divide-y divide-sky-100/10">
               
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Tech Communities (HUAWEI / HONOR / SAMSUNG 200K+)</span>
-                <span class="text-slate-300/75 whitespace-nowrap">~10 Years</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Tech Communities (HUAWEI / HONOR / SAMSUNG 200K+)</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">~10 Years</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Offline Event Organization, Speaking &amp; Hosting</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Strong</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Offline Event Organization, Speaking &amp; Hosting</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Strong</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Languages: Mandarin · English · Taiwanese</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Trilingual</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Languages: Mandarin · English · Taiwanese</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Trilingual</span>
               </div>
-              <div class="flex justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
-                <span class="text-slate-100 font-mono">Personality: Outgoing, Communicative, Solution-Driven</span>
-                <span class="text-slate-300/75 whitespace-nowrap">Core Strength</span>
+              <div class="flex items-start justify-between gap-3 text-xs py-2.5 first:pt-0 last:pb-0">
+                <span class="text-slate-100 font-mono leading-relaxed">Personality: Outgoing, Communicative, Solution-Driven</span>
+                <span class="text-slate-300/75 whitespace-nowrap shrink-0 pt-0.5">Core Strength</span>
               </div>
             </div>
           </div>
@@ -1136,35 +1377,35 @@
       </section>
 
       <!-- Contact Section -->
-      <section id="contact" class="py-20 border-t border-sky-100/12 text-center">
-        <div data-reveal="" class="glass-surface glass-interactive p-8 sm:p-10 rounded-3xl space-y-5">
+      <section id="contact" class="py-14 sm:py-20 border-t border-sky-100/12 text-center">
+        <div data-reveal="" class="glass-surface glass-interactive p-6 sm:p-10 rounded-2xl sm:rounded-3xl space-y-5">
           <h2 class="text-2xl font-bold text-white">
             <span class="lang-zh">聯絡我與社群連結</span>
             <span class="lang-en">Contact &amp; Social Links</span>
           </h2>
           <p class="lang-zh text-sm text-slate-300/85 max-w-xl mx-auto leading-relaxed">無論是「岳讀AI」互動科普交流、台英語AI學伴應用、軟硬體產品專案管理 (PPM) 或科技社群商務合作，都非常歡迎隨時透過電子郵件或社群平台與我連繫！</p>
           <p class="lang-en text-sm text-slate-300/85 max-w-xl mx-auto leading-relaxed">Whether you want to chat about YueReadsAI, Taiwanese-English AI co-learning, software/hardware PPM, or tech community collaborations, feel free to reach out anytime!</p>
-          <div class="flex flex-wrap justify-center gap-3 text-xs pt-2">
-            <a href="mailto:brady910108@gmail.com" class="px-5 py-2.5 font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 rounded-lg transition-colors">
+          <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 text-xs pt-2">
+            <a href="mailto:brady910108@gmail.com" class="w-full sm:w-auto px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 rounded-lg transition-colors break-all sm:break-normal">
               Email: brady910108@gmail.com
             </a>
-            <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 font-semibold border border-sky-400/40 bg-sky-400/15 text-sky-200 hover:bg-sky-400/25 rounded-lg transition-colors">
+            <a href="https://yuereadsai.github.io/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center font-semibold border border-sky-400/40 bg-sky-400/15 text-sky-200 hover:bg-sky-400/25 rounded-lg transition-colors">
               <span class="lang-zh">✦ 岳讀AI (YueReadsAI)</span>
               <span class="lang-en">✦ YueReadsAI</span>
             </a>
-            <a href="https://www.facebook.com/Chao.Cyuan.Yue/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
+            <a href="https://www.facebook.com/Chao.Cyuan.Yue/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
               Facebook
             </a>
-            <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
+            <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
               Instagram
             </a>
-            <a href="https://www.linkedin.com/in/chao-cyuan-yue" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
+            <a href="https://www.linkedin.com/in/chao-cyuan-yue" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
               LinkedIn
             </a>
-            <a href="https://github.com/ChaoCyuanYue" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
+            <a href="https://github.com/ChaoCyuanYue" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
               GitHub
             </a>
-            <a href="https://yuecyuan01.pixnet.net/blog" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
+            <a href="https://yuecyuan01.pixnet.net/blog" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center font-medium border border-sky-100/15 bg-white/[0.05] text-slate-100 hover:bg-white/[0.12] rounded-lg transition-colors">
               <span class="lang-zh">3C 部落格</span>
               <span class="lang-en">3C Tech Blog</span>
             </a>
@@ -1173,7 +1414,7 @@
       </section>
     </main>
 
-    <footer class="border-t border-sky-100/12 bg-[#050914]/75 backdrop-blur-xl py-10 text-center text-xs text-slate-300/75">
+    <footer class="border-t border-sky-100/12 bg-[#050914]/75 backdrop-blur-xl py-8 sm:py-10 px-4 text-center text-xs text-slate-300/75 leading-relaxed">
       <span class="lang-zh">© 2026 岳朝泉 (Brady) (Chao-Cyuan Yue). 保留所有權利 · 託管於 GitHub Pages</span>
       <span class="lang-en">© 2026 Chao-Cyuan Yue (Brady). All rights reserved · Hosted on GitHub Pages</span>
     </footer>
@@ -1185,7 +1426,7 @@
     type="button"
     aria-label="Back to top"
     title="回到頂部 / Back to top"
-    class="fixed right-5 bottom-5 sm:right-7 sm:bottom-7 z-40 w-11 h-11 rounded-full glass-surface flex items-center justify-center text-sky-200 hover:text-white hover:-translate-y-0.5 transition-all duration-300 cursor-pointer opacity-0 translate-y-3 pointer-events-none"
+    class="fixed right-4 bottom-4 sm:right-7 sm:bottom-7 z-40 w-11 h-11 rounded-full glass-surface flex items-center justify-center text-sky-200 hover:text-white hover:-translate-y-0.5 transition-all duration-300 cursor-pointer opacity-0 translate-y-3 pointer-events-none"
   >
     <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 44 44" aria-hidden="true">
       <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(186,218,255,0.14)" stroke-width="1.5"></circle>
@@ -1223,6 +1464,62 @@
         var current = document.documentElement.getAttribute('data-lang') || 'zh';
         applyLang(current === 'zh' ? 'en' : 'zh');
       };
+
+      // Mobile Navigation Drawer Controls
+      function setMobileMenu(open) {
+        var drawer = document.getElementById('mobile-drawer');
+        var btn = document.getElementById('mobile-menu-btn');
+        var iconOpen = document.getElementById('mobile-icon-open');
+        var iconClose = document.getElementById('mobile-icon-close');
+        if (!drawer) return;
+        drawer.classList.toggle('hidden', !open);
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (iconOpen) iconOpen.classList.toggle('hidden', open);
+        if (iconClose) iconClose.classList.toggle('hidden', !open);
+      }
+      window.toggleMobileMenu = function () {
+        var drawer = document.getElementById('mobile-drawer');
+        if (!drawer) return;
+        setMobileMenu(drawer.classList.contains('hidden'));
+      };
+      window.closeMobileMenu = function () {
+        setMobileMenu(false);
+      };
+
+      // Luxury Opening Curtain Lifecycle (plays once on initial visit / page reload; tap to skip)
+      (function initOpeningCurtain() {
+        var curtain = document.getElementById('opening-curtain');
+        var shell = document.getElementById('page-shell');
+        if (!curtain) return;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          if (curtain.parentNode) curtain.parentNode.removeChild(curtain);
+          return;
+        }
+        if (shell) shell.classList.add('page-shell-entering');
+        var lifted = false;
+        var liftTimer = null;
+        var doneTimer = null;
+
+        function startLift() {
+          if (lifted) return;
+          lifted = true;
+          if (liftTimer) clearTimeout(liftTimer);
+          curtain.classList.add('opening-curtain-lift');
+          if (shell) {
+            shell.classList.remove('page-shell-entering');
+            shell.classList.add('page-shell-settling');
+          }
+          doneTimer = setTimeout(function () {
+            if (curtain && curtain.parentNode) curtain.parentNode.removeChild(curtain);
+            if (shell) shell.classList.remove('page-shell-settling');
+            revealVisibleNow();
+          }, 720);
+        }
+
+        curtain.addEventListener('click', startLift);
+        liftTimer = setTimeout(startLift, 1720);
+      })();
 
       // Interactive Project Category Filter Tabs (composes safely with .lang-zh / .lang-en)
       window.setProjectFilter = function (cat) {
